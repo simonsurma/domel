@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://domel.pl/sitemap.xml
