@@ -12,26 +12,32 @@ Wersja: 1.5 (2026-12-14)
 ## 1. Co jest w paczce
 
 ```
-index.html                      strona główna (HTML + CSS + JS + zdjęcia + fonty w jednym pliku)
-og-image.jpg                    grafika do podglądu w social media (1200x630)
-README-wdrozenie.md             ten plik
-favicon-32.png                  favicon 32 px (plik do podmiany)
-favicon-192.png                 favicon 192 px (Android, PWA)
-favicon-512.png                 favicon 512 px (PWA, wysokie DPI)
-apple-touch-icon-180.png        ikona dla iOS (180 px)
-sitemap.xml                     mapa strony dla Google (3 adresy)
-robots.txt                      zezwolenie na indeksowanie + wskazanie sitemapy
-legal/
-  polityka-prywatnosci.html     polityka prywatności + sekcja cookies (#cookies)
-  regulamin.html                regulamin sprzedaży
-logo/
-  logo-domel-znak.svg             znak kwadratowy - favicon, awatary
-  logo-domel-znak-na-ciemnym.svg  znak z jasną obwódką - na ciemne tła
-  logo-domel-znak-wstega.svg      znak z żółtą wstęgą DOMEL (odtworzenie oryginału)
-  logo-domel-poziome.svg          wersja pozioma: znak + DOMEL + "hodowla drobiu"
-  logo-domel-poziome-ciemne.svg   wersja pozioma na ciemne tło
-  *.png (512 / 1024 px)           eksporty PNG
+index.html                       strona główna (HTML + CSS + JS + zdjęcia + fonty + favicony w jednym pliku)
+og-image.jpg                     grafika do podglądu w social media (1200x630)
+favicon-32.png                   favicon 32 px
+favicon-192.png                  favicon 192 px (Android, PWA)
+favicon-512.png                  favicon 512 px (PWA, duże DPI)
+apple-touch-icon-180.png         ikona dla iOS (180 px)
+polityka-prywatnosci.html        polityka prywatności + sekcja cookies (#cookies)
+regulamin.html                   regulamin sprzedaży
+sitemap.xml                      mapa strony dla Google (3 adresy)
+robots.txt                       zezwolenie na indeksowanie + wskazanie sitemapy
+README-wdrozenie.md              ten plik
+logo-domel-znak.svg              znak (kura w kole) - favicon/awatary, źródło wektorowe
+logo-domel-znak-na-ciemnym.svg   to samo, do ciemnych teł (znak ma jasną obwódkę)
+logo-domel-znak-wstega.svg       znak + żółta wstęga DOMEL (napis jako ścieżki)
+logo-domel-poziome.svg           wersja pozioma: znak + DOMEL + "hodowla drobiu"
+logo-domel-poziome-ciemne.svg    wersja pozioma na ciemne tło
+logo-domel-znak-512.png          znak PNG 512
+logo-domel-znak-wstega-512.png   znak ze wstęgą PNG 512
+logo-domel-znak-na-ciemnym-512.png  znak na ciemne tło PNG 512
+logo-domel-poziome-1024.png      wersja pozioma PNG 1024
+logo-domel-poziome-ciemne-1024.png  wersja pozioma na ciemne tło PNG 1024
 ```
+
+**Wszystkie pliki leżą obok siebie - nie ma żadnych podkatalogów.** Dlatego wgrywa się je jednym
+przeciągnięciem, bez tworzenia folderów na GitHubie. Strona nie odwołuje się do plików logo ani faviconów
+z zewnątrz (są osadzone w `index.html`) - te pliki są w paczce jako materiał źródłowy do druku i innych zastosowań.
 
 `index.html` jest samowystarczalny: zdjęcia, fonty i favicon są w nim osadzone.
 Jedyne zewnętrzne połączenie to mapa Google - i ładuje się dopiero po zgodzie na cookies.
@@ -41,8 +47,7 @@ Jedyne zewnętrzne połączenie to mapa Google - i ładuje się dopiero po zgodz
 ## 2. Wdrożenie (GitHub Pages)
 
 1. Utwórz repozytorium, np. `domel-strona` (może być publiczne).
-2. Wgraj do katalogu głównego: `index.html`, `og-image.jpg`, `sitemap.xml`, `robots.txt`
-   oraz katalog `legal/` z dwoma plikami HTML. **Struktura katalogów musi zostać zachowana** - linki w stopce prowadzą do `legal/...`.
+2. Wgraj do katalogu głównego **wszystkie pliki z paczki** (są płasko, bez folderów): `index.html`, `og-image.jpg`, cztery favicony, `polityka-prywatnosci.html`, `regulamin.html`, `sitemap.xml`, `robots.txt` i pliki logo. Nic nie trzeba grupować w katalogi.
 3. Repozytorium → **Settings → Pages** → *Source: Deploy from a branch*, branch `main`, katalog `/ (root)` → **Save**.
 4. Po 1-2 minutach strona działa pod `https://<konto>.github.io/<repo>/`.
 5. Domena: **Settings → Pages → Custom domain** → wpisz np. `domel.pl` → **Save**; u dostawcy domeny ustaw:
@@ -50,7 +55,7 @@ Jedyne zewnętrzne połączenie to mapa Google - i ładuje się dopiero po zgodz
    - rekord `CNAME` dla `www`: `<konto>.github.io`
 6. Po propagacji DNS zaznacz **Enforce HTTPS**.
 
-Inny hosting (FTP, DirectAdmin, Netlify): wgraj te same pliki do katalogu publicznego, zachowując podkatalog `legal/`.
+Inny hosting (FTP, DirectAdmin, Netlify): wgraj te same pliki do katalogu publicznego - również bez podkatalogów.
 
 ---
 
@@ -102,7 +107,7 @@ Sekcja Kontakt zawiera pole **„Godziny pracy - do potwierdzenia”**. Po ustal
 
 Dodatkowo: sticky nawigacja, pasek CTA na telefonie („Zadzwoń” / „Zapytaj o dostępność”), baner cookies z panelem trzech kategorii.
 
-Strony prawne (`legal/`) mają spójną szatę graficzną, przycisk powrotu, spis treści, wersję do druku (`@media print`).
+Strony prawne (`polityka-prywatnosci.html`, `regulamin.html`) mają spójną szatę graficzną, przycisk powrotu, spis treści, wersję do druku (`@media print`).
 
 ---
 
@@ -203,7 +208,7 @@ Przed publikacją trzeba je przejrzeć i uzupełnić; nie są poradą prawną.
 - Formularz zapytania (gatunek, ilość, sposób dostawy, adres dostawy, termin) i formularz kontaktowy - walidacja po polsku, zgoda RODO.
 - Galeria z lightboxem, akordeon FAQ, animacje wejścia sekcji z `prefers-reduced-motion`.
 - Baner cookies z trzema kategoriami, wersjonowaniem zgody, blokowaniem skryptów i panelem ustawień.
-- Osobne strony prawne (`legal/`): polityka prywatności z sekcją cookies i regulamin sprzedaży, spójne wizualnie, z wersją do druku.
+- Osobne strony prawne: `polityka-prywatnosci.html` (z sekcją cookies) i `regulamin.html`, spójne wizualnie, z wersją do druku; wszystkie pliki w jednym katalogu, bez podfolderów.
 - Meta tagi, Open Graph, Twitter Card, JSON-LD, `og-image.jpg` 1200x630, `sitemap.xml`, `robots.txt`.
 - Obróbka i ujednolicenie 12 zdjęć z hali.
 - Dwa telefony (518 178 466, 571 267 261) oraz e-mail domel6666@interia.pl w kontakcie i stopce; adres Spytkowice 473a.
@@ -225,6 +230,6 @@ Przed publikacją trzeba je przejrzeć i uzupełnić; nie są poradą prawną.
 | Pytania FAQ | sekcja `id="faq"` |
 | Adres i dane rejestrowe | `<footer class="ftr">` |
 | Domena | `<head>`, `sitemap.xml`, `robots.txt` |
-| Treść polityki prywatności | `legal/polityka-prywatnosci.html` |
-| Treść regulaminu | `legal/regulamin.html` |
-| Zgody cookies | `legal/polityka-prywatnosci.html#cookies` + skrypt w `index.html` (`CK_VERSION`) |
+| Treść polityki prywatności | `polityka-prywatnosci.html` |
+| Treść regulaminu | `regulamin.html` |
+| Zgody cookies | `polityka-prywatnosci.html#cookies` + skrypt w `index.html` (`CK_VERSION`) |
