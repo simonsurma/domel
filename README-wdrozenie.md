@@ -5,7 +5,7 @@ Strona wizytówka dla **DOMEL Dominik Blanda**, Spytkowice 473a, 34-745 Spytkowi
 
 Zakres: odchów i sprzedaż drobiu - przepiórki, indyki, gęsi, kaczki, brojlery, perlice, kury nioski.
 
-Wersja: 1.5 (2026-12-14)
+Wersja: 1.6 (2026-12-14)
 
 ---
 
@@ -23,16 +23,9 @@ regulamin.html                   regulamin sprzedaży
 sitemap.xml                      mapa strony dla Google (3 adresy)
 robots.txt                       zezwolenie na indeksowanie + wskazanie sitemapy
 README-wdrozenie.md              ten plik
-logo-domel-znak.svg              znak (kura w kole) - favicon/awatary, źródło wektorowe
-logo-domel-znak-na-ciemnym.svg   to samo, do ciemnych teł (znak ma jasną obwódkę)
-logo-domel-znak-wstega.svg       znak + żółta wstęga DOMEL (napis jako ścieżki)
-logo-domel-poziome.svg           wersja pozioma: znak + DOMEL + "hodowla drobiu"
-logo-domel-poziome-ciemne.svg    wersja pozioma na ciemne tło
-logo-domel-znak-512.png          znak PNG 512
-logo-domel-znak-wstega-512.png   znak ze wstęgą PNG 512
-logo-domel-znak-na-ciemnym-512.png  znak na ciemne tło PNG 512
-logo-domel-poziome-1024.png      wersja pozioma PNG 1024
-logo-domel-poziome-ciemne-1024.png  wersja pozioma na ciemne tło PNG 1024
+logo-domel-256.png               logo (kura + wstęga DOMEL), PNG z przezroczystym tłem, 256 px
+logo-domel-512.png               to samo w 512 px - social media, pieczątki, wizytówki
+logo-domel-1024.png              to samo w 1024 px - druk
 ```
 
 **Wszystkie pliki leżą obok siebie - nie ma żadnych podkatalogów.** Dlatego wgrywa się je jednym
@@ -113,18 +106,29 @@ Strony prawne (`polityka-prywatnosci.html`, `regulamin.html`) mają spójną sza
 
 ## 5. Logo
 
-Oryginalny znak (kreskówkowa kura w czerwonym kole + żółta wstęga DOMEL) odtworzony jako czysty wektor SVG:
+Na stronie jest **oryginalne logo hodowli** - dokładnie ten rysunek, który przekazał klient (kura z podniesionym
+kciukiem, czerwone koło, żółta wstęga z napisem DOMEL), a nie uproszczona kopia ani zamiennik.
 
-- **wersja kwadratowa** - czytelna przy 32 px, używana jako favicon (osadzone PNG 32/192/512 oraz apple-touch 180);
-- **wersja ze wstęgą** - znak + żółta wstęga DOMEL (napis jako ścieżki) do druku i dużych zastosowań;
-- **wersja pozioma** - znak + napis DOMEL (Archivo Black) + „hodowla drobiu” - nagłówek i stopka;
-- **wersja na ciemne tło** - ta sama grafika z jasną obwódką (plik `logo-domel-znak-na-ciemnym.svg` jest identyczny ze znakiem, bo znak ma jasną obwódkę w rysunku).
+Co zrobiono z plikiem (`logo-domel-*.png` na stronie, `index.html` ma je osadzone):
 
-Kolory: czerwień `#92111B`, żółć `#F7B324` / `#F0A32A` (dziób i łapy), korpus `#FBF3E1`, kontur `#2B1608`.
-Na stronie nie ma jasnoniebieskiego tła z oryginalnych zdjęć - logo jest wektorem, a dwa zdjęcia z wklejonym logiem nie zostały użyte.
+- wycięte białe tło i czarne pasy z przesłanego JPEG-a - logo ma przezroczyste tło i leży czysto na kremowym,
+  na zieleni i na zdjęciach, bez jasnoniebieskiej płachty z ulotki;
+- odszumione, delikatnie wyostrzone i powiększone 2x (do 1892 px szerokości); źródłowy plik ma 946 px, więc to
+  granica jakości, jaką da się z niego wyciągnąć;
+- wersje PNG 256 / 512 / 1024 px - do social mediów, pieczątek, wizytówek i druku;
+- nagłówek: logo + napis DOMEL + „hodowla drobiu” - napis na wstędze w rysunku jest mały i przy wysokości
+  nagłówka (72 px) byłby nieczytelny, dlatego nazwa stoi obok znaku;
+- stopka i strony prawne: logo na kremowej płytce - na ciemnej zieleni ciemnobrązowy kontur rysunku traci kontrast;
+- favicony (`favicon-32.png`, `favicon-192.png`, `favicon-512.png`, `apple-touch-icon-180.png`): logo na kremowym
+  kwadracie z zaokrąglonymi narożnikami;
+- `og-image.jpg` (1200x630): logo na kremowej płytce w lewym górnym rogu.
 
-Uwaga: w materiale od klienta (ulotka) logo ma czerwoną plamę za kurą i węższą wstęgę - na stronie użyta jest wersja
-z czerwonym kołem, zgodna z plakatem i zdjęciami z hali. Skrzydło ma wyraźny gest „kciuk w górę” (poprawione na prośbę z 14.12).
+Czego warto dopytać w hodowli: **plik źródłowy logo** (SVG, AI, EPS, PDF albo duży PNG bez tła). Obecny JPEG ma
+946 px i przycięty czubek prawego skrzydła przy prawej krawędzi - widać to dopiero przy dużym powiększeniu, na
+stronie nie rzuca się w oczy. Plik wektorowy dałby ostrzejszą faviconę 16-32 px i czyste nadruki na duże formaty.
+
+Kolory z rysunku: czerwień `#92111B` (akcenty w CSS), żółć `#F7B324` / `#F0A32A` (wstęga, dziób, łapy), korpus
+`#FBF3E1`, kontur `#2B1608`, głęboka zieleń `#16351F` jako kolor bazowy strony.
 
 ---
 
@@ -183,6 +187,7 @@ Przed publikacją trzeba je przejrzeć i uzupełnić; nie są poradą prawną.
 
 ## 9. Dane do potwierdzenia
 
+1. **Plik źródłowy logo** - wektor (SVG/AI/EPS/PDF) albo duży PNG bez tła; obecny JPEG 946 px wystarcza do strony, ale nie do dużego druku i ostrej favicony.
 2. **Rasy i linie** dla poszczególnych gatunków (przepiórki, indyki, gęsi, kaczki, brojlery, perlice, kury nioski).
 3. **Partie i terminy** - czy sprzedaż jest ciągła, czy sezonowa; co jest w hali w danym miesiącu.
 4. **Minimalna partia** - od ilu sztuk, osobno dla każdego gatunku.
@@ -202,7 +207,7 @@ Przed publikacją trzeba je przejrzeć i uzupełnić; nie są poradą prawną.
 
 - Nowa strona od zera, jeden plik `index.html` (bez szablonu i CMS).
 - Oferta przebudowana na 7 gatunków z materiałów klienta (przepiórki, indyki, gęsi, kaczki, brojlery, perlice, kury nioski) + kafel „inny drób”, z przejściem do formularza ustawionym na wybrany gatunek.
-- Odtworzone logo w wektorze: znak, wersja ze wstęgą, wersja pozioma, wersja na ciemne tło, favicon, PNG 512/1024.
+- Logo hodowli: znak, wersja ze wstęgą, wersja pozioma, wersja na ciemne tło, favicon, PNG 512/1024.
 - Paleta: kość słoniowa + głęboka zieleń jako baza, czerwień i żółć z logo jako akcent.
 - Typografia: Fraunces + Inter Tight, fonty osadzone, polskie znaki sprawdzone.
 - Formularz zapytania (gatunek, ilość, sposób dostawy, adres dostawy, termin) i formularz kontaktowy - walidacja po polsku, zgoda RODO.
@@ -216,6 +221,7 @@ Przed publikacją trzeba je przejrzeć i uzupełnić; nie są poradą prawną.
 - Logo: skrzydło poprawione na czytelny gest „kciuk w górę”.
 - Wersja 1.2: czerwień znaku zmieniona na głębszą `#93101A` - znak, wersje logo, favicony, og-image i akcenty w CSS.
 - Wersja 1.4: dłoń przerysowana (okrągła pięść, krótki kciuk z boku).
+- Wersja 1.6: użyte oryginalne logo klienta (przesłany plik) zamiast wcześniejszego rysunku - wycięte tło, wersje PNG 256/512/1024, nowe favicony i og-image, logo w nagłówku, stopce i na stronach prawnych; `logo` dodane do danych strukturalnych.
 - Wersja 1.5: logo z nowej wektoryzacji (wariant wybrany przez hodowlę) - kura z kciukiem w kole z jasną obwódką, głęboka czerwień `#92111B`; nowe favicony PNG 32/192/512 i apple-touch 180, nowa wersja pozioma (znak + DOMEL + hodowla drobiu) na jasne i ciemne tło, og-image przeliczony.
 
 ---
