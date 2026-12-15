@@ -5,7 +5,7 @@ Strona wizytówka dla **DOMEL Dominik Blanda**, Spytkowice 473a, 34-745 Spytkowi
 
 Zakres: odchów i sprzedaż drobiu - przepiórki, indyki, gęsi, kaczki, brojlery, perlice, kury nioski.
 
-Wersja: 1.6 (2026-12-14)
+Wersja: 1.8 (2026-12-15)
 
 ---
 
@@ -89,12 +89,12 @@ Sekcja Kontakt zawiera pole **„Godziny pracy - do potwierdzenia”**. Po ustal
 
 1. **Hero** - zdanie o odchowie i sprzedaży drobiu, telefon i przycisk „Zapytaj o dostępność”, zdjęcie z hali z przyciemnieniem.
 2. **Pasek atutów** - własna hala, nadzór weterynaryjny, terminowość, transport.
-3. **Oferta** - 8 kafli: przepiórki, indyki, gęsi, kaczki, brojlery, perlice, kury nioski + „inny drób”. Klik w kafelek przenosi do formularza i ustawia gatunek.
+3. **Oferta** - działa jak menu z listy piskleta.pl: po lewej pionowa lista typów pogrupowana po gatunku (kury 4, gęsi 2, indyki 2, kaczki 8, perlice 1 - razem 17), po prawej widok wybranego typu: zdjęcie, nazwa, opis sprzedażowy, krótkie parametry i przycisk **„Zapytaj o dostępność”**, który ustawia typ w formularzu. Wejście w typ nie przeładowuje strony; adres zmienia się na `#typ-<nazwa>`, więc działa odnośnik do konkretnego typu i przycisk wstecz w przeglądarce. Klawiatura: Tab po liście, strzałki góra/dół, Home/End, Enter otwiera, „Wróć do listy” na telefonie. Bez JavaScriptu wszystkie opisy są widoczne pod listą, a odnośniki przewijają do wybranego typu.
 4. **Dlaczego DOMEL** - 4 punkty z numeracją + zdjęcie.
 5. **Transport i odbiór** - odbiór w hodowli i dowóz **do 400 km**, pas zdjęciowy.
-6. **Jak zamówić** - 4 kroki + **formularz zapytania**: imię i nazwisko, telefon, **gatunek drobiu** (7 gatunków + kilka/inny), **ilość w sztukach**, **sposób dostawy**, **adres dostawy** (ulica, kod pocztowy, miejscowość - pojawia się po wybraniu transportu), preferowany termin, wiadomość, zgoda RODO.
-7. **Galeria** - 8 zdjęć z hali, lightbox (klawiatura: strzałki, Esc).
-8. **FAQ** - 6 pytań, akordeon, jedno otwarte naraz.
+6. **Jak zamówić** - 4 kroki + **formularz zapytania**: imię i nazwisko, telefon, **rodzaj drobiu** (17 typów, pogrupowane: kury, gęsi, indyki, kaczki, perlice), **ilość w sztukach**, **sposób dostawy**, **adres dostawy** (ulica, kod pocztowy, miejscowość - pojawia się po wybraniu transportu), preferowany termin, wiadomość, zgoda RODO.
+7. **Galeria** - 12 zdjęć z hali i wybiegu, lightbox (klawiatura: strzałki, Esc).
+8. **FAQ** - 10 pytań (m.in. o brojlera zagrodowego, gołoszyjkę, start kur niosek i rasy kaczek), akordeon, jedno otwarte naraz.
 9. **Kontakt** - dane firmy, dwa klikalne telefony, **formularz kontaktowy** (imię, telefon, e-mail opcjonalnie, wiadomość, RODO), mapa po zgodzie.
 10. **Stopka** - dane rejestrowe, linki do polityki prywatności, regulaminu, polityki cookies i ustawień cookies.
 
@@ -134,16 +134,50 @@ Kolory z rysunku: czerwień `#92111B` (akcenty w CSS), żółć `#F7B324` / `#F0
 
 ## 6. Zdjęcia
 
-- Wykorzystano zdjęcia z hali przekazane przez hodowlę (pisklęta kurcząt, kacząt, kury).
-- Obróbka: balans bieli, jaśniejsze światła, delikatny kontrast, wyostrzenie.
-- Kadry ujednolicone: galeria 4:3, hero 21:9, pas transportu 3:1, zdjęcie w sekcji „Dlaczego” 4:3.
-- Brak ludzi, brak zdjęć stockowych. Zdjęcia z wklejonym logotypem na jasnoniebieskim tle nie zostały użyte.
+- Hero: kadr z dorosłymi kurami (brązowa i biała, zbliżenie głów) - zdjęcie od klienta z 2026-12-15.
+- Galeria: 12 kadrów - gołoszyjki i kury, indyki białe, gąsięta, brojlery w skrzynce, gęsi białe, perliczka, indyk brązowy, mularda, kaczka dworka, kaczka ruańska, kura nioska i pisklęta kurcząt.
+- Obróbka jak poprzednio: balans bieli, auto-levels, kontrast 1.04, delikatne wyostrzenie, kadry ujednolicone do 4:3 (galeria) i 21:9 (hero).
 - Format WebP osadzony w `index.html` (base64) - strona działa bez katalogu `assets`.
 
-Zdjęć nie mamy dla przepiórek, indyków, gęsi i perlic - dlatego oferta jest typograficzna (kafle), bez zdjęć gatunków.
-Po dosłaniu zdjęć można je dodać do kafli i galerii.
+### Zdjęcia do potwierdzenia praw
+Trzy kadry wyglądają na zdjęcia z internetu, nie z hali hodowli - są na stronie, ale przed publikacją warto potwierdzić, że hodowla ma do nich prawa:
+- `n2.jpg` - perliczka na trawie (galeria: „Perliczka”),
+- `n3.jpg` - gęsi białe na wybiegu (galeria: „Gęsi białe”),
+- `n6.jpg` - indyk brązowy (galeria: „Indyk brązowy”).
 
----
+### Zdjęcia pominięte
+- `n1.jpg` - zrzut ekranu z telefonu (niskiej jakości kadr piskląt, białe marginesy),
+- `d5.jpg` - ma znak wodny Dreamstime, nie użyty nigdzie,
+- `d1.jpg` - kaczka staropolska: słabe światło i brudne tło, nie weszła do galerii,
+- `d4.jpg` - mulard albinos: niska rozdzielczość i czarne pasy letterbox.
+
+### Zdjęcie przy typie w Ofercie
+Kafle zdjęć są dopasowane do typów według listy od klienta:
+
+| Typ | Zdjęcie |
+| --- | --- |
+| Kury nioski | `n0` (kura nioska na pniu) |
+| Gołoszyjka (siedmiogródka) | `n8` |
+| Brojler zagrodowy, Brojlery Ross 308 | `n7` (jedno zdjęcie na oba typy - do rozdzielenia, jeśli klient dośle) |
+| Gęś biała kołudzka | `n3` |
+| Indyk biały | `n5` |
+| Indyk brązowy BBB | `n6` |
+| Kaczka Pekin Maximus | `n9` (kaczątka Pekin w hali) |
+| Mularda | `d0` |
+| Mulard albinos | `d4` (kadr oczyszczony z czarnych pasów) |
+| Kaczka staropolska | `d1` |
+| Kaczka dworka | `d2` |
+| Biegus indyjski | `d3` |
+| Kaczka ruańska (Rouen) | `d6` |
+| Perliczki brojlery | `n2` |
+
+### Bez zdjęcia
+Dwa typy nie mają kadru - w Ofercie stoją z pustym polem i podpisem „zdjęcie wkrótce”. Nie podstawiamy zdjęcia innego gatunku:
+- **Gęś landes (szara)** - brak kadru,
+- **Piżmówka (kaczka piżmowa)** - `d5` ma znak wodny Dreamstime, nie użyty.
+
+### Przypisanie zdjęć kaczek do ras
+Kadry `d0` (mularda), `d1` (staropolska), `d2` (dworka), `d3` (biegus), `d4` (mulard albinos) i `d6` (ruańska) są podpisane na podstawie wyglądu - to **szacunek**, wymaga potwierdzenia u hodowli.
 
 ## 7. Cookies, zgody i dokumenty prawne
 
@@ -177,10 +211,10 @@ Przed publikacją trzeba je przejrzeć i uzupełnić; nie są poradą prawną.
 - **Responsywność**: 360 px, 768 px, 1440 px - bez przewijania w poziomie.
 - **Kontrast**: WCAG AA (najniższy wynik ~4,5:1 dla tekstu pomocniczego).
 - **Zewnętrzne zapytania**: zero przed zgodą; po zgodzie tylko mapa Google.
-- **Interakcje**: lightbox (klik, strzałki, Esc), akordeon FAQ (jedno otwarte), klik w kafelek gatunku → formularz z ustawionym gatunkiem, walidacja obu formularzy (puste pola, telefon, kod pocztowy `34-745`, e-mail, zgoda), baner cookies (zapis, ponowne otwarcie, panel, wersja zgody), sticky nav, płynne przewijanie.
+- **Interakcje**: lightbox (klik, strzałki, Esc), akordeon FAQ (jedno otwarte), oferta (wejście w typ, adres `#typ-...`, wstecz, „Wróć do listy”, strzałki na liście, przycisk ustawiający typ w formularzu), walidacja obu formularzy (puste pola, telefon, kod pocztowy `34-745`, e-mail, zgoda), baner cookies (zapis, ponowne otwarcie, panel, wersja zgody), sticky nav, płynne przewijanie.
 - **`prefers-reduced-motion`**: wyłącza animacje wejścia sekcji i płynne przewijanie.
 - **Semantyka i a11y**: `header/nav/main/section/footer`, kolejność nagłówków, `aria-*`, skip link, pułapka focusu w modalu.
-- **Waga**: `index.html` ~1,4 MB (głównie zdjęcia w base64), strony prawne ~375 kB każda (fonty).
+- **Waga**: `index.html` ~2,0 MB (26 zdjęć w base64 + fonty), strony prawne ~380 kB każda.
 - **Druk**: strony prawne mają wersję do druku.
 
 ---
@@ -188,6 +222,11 @@ Przed publikacją trzeba je przejrzeć i uzupełnić; nie są poradą prawną.
 ## 9. Dane do potwierdzenia
 
 1. **Plik źródłowy logo** - wektor (SVG/AI/EPS/PDF) albo duży PNG bez tła; obecny JPEG 946 px wystarcza do strony, ale nie do dużego druku i ostrej favicony.
+1a. **Prawa do zdjęć z internetu** - `n2.jpg` (perliczka), `n3.jpg` (gęsi), `n6.jpg` (indyk brązowy) wyglądają na zdjęcia spoza hali; jeśli hodowla ich nie ma, podmienimy na własne kadry, a do tego czasu można je usunąć z galerii jedną zmianą.
+1b. **Przypisanie zdjęć kaczek do ras** - `d0` (mularda), `d1` (staropolska), `d2` (dworka), `d3` (biegus), `d4` (mulard albinos), `d6` (ruańska) to szacunek; jeśli kadr nie zgadza się z rasą, podmienimy podpis albo zdjęcie.
+1e. **Zdjęcia brakujące** - gęś landes i piżmówka stoją z podpisem „zdjęcie wkrótce”; po dosłaniu kadrów podmienimy je w Ofercie. Przydałby się też osobny kadr brojlera zagrodowego (dziś ten sam co Ross 308).
+1c. **Rasy kaczek w hali** - które z ośmiu są realnie dostępne i w jakich partiach (mularda, mulard albinos, staropolska, dworka, biegus indyjski, piżmówka, ruańska, Pekin Maximus).
+1d. **Pole „rodzaj drobiu” w formularzu** - lista ma dokładnie 17 typów podanych przez klienta; nie ma w niej pozycji „kilka gatunków” ani „inny drób”, a przepiórki (osobny gatunek) są tylko w ofercie z telefonem. Jeśli klient chce, dorzucimy „inny drób / kilka gatunków” jako dodatkowe pozycje.
 2. **Rasy i linie** dla poszczególnych gatunków (przepiórki, indyki, gęsi, kaczki, brojlery, perlice, kury nioski).
 3. **Partie i terminy** - czy sprzedaż jest ciągła, czy sezonowa; co jest w hali w danym miesiącu.
 4. **Minimalna partia** - od ilu sztuk, osobno dla każdego gatunku.
@@ -221,6 +260,8 @@ Przed publikacją trzeba je przejrzeć i uzupełnić; nie są poradą prawną.
 - Logo: skrzydło poprawione na czytelny gest „kciuk w górę”.
 - Wersja 1.2: czerwień znaku zmieniona na głębszą `#93101A` - znak, wersje logo, favicony, og-image i akcenty w CSS.
 - Wersja 1.4: dłoń przerysowana (okrągła pięść, krótki kciuk z boku).
+- Wersja 1.8: Oferta przebudowana na wzorzec z listy piskleta.pl - pionowa lista 17 typów w pięciu gatunkach i widok wybranego typu (zdjęcie, opis, parametry, „Zapytaj o dostępność”), bez przeładowania strony, z adresem `#typ-...`, obsługą klawiatury i wstecz oraz wersją bez JavaScriptu; przy każdym typie zdjęcie z listy klienta, dwa typy bez zdjęcia z podpisem „zdjęcie wkrótce”; doszły kadry kaczek `d0-d4`, `d6`.
+- Wersja 1.7: nowa oferta od klienta - 17 typów drobiu w pięciu grupach w sekcji Oferta (kury, gęsi, indyki, kaczki, perlice), 8 ras kaczek, formularz z pełną listą 17 typów, hero z dorosłymi kurami, galeria 12 kadrów, 4 nowe pytania FAQ, nowa karta podglądu (`og-image.jpg`) z logo. Zdjęcia do potwierdzenia praw i przypisanie ras opisane w sekcji 6.
 - Wersja 1.6: użyte oryginalne logo klienta (przesłany plik) zamiast wcześniejszego rysunku - wycięte tło, wersje PNG 256/512/1024, nowe favicony i og-image, logo w nagłówku, stopce i na stronach prawnych; `logo` dodane do danych strukturalnych.
 - Wersja 1.5: logo z nowej wektoryzacji (wariant wybrany przez hodowlę) - kura z kciukiem w kole z jasną obwódką, głęboka czerwień `#92111B`; nowe favicony PNG 32/192/512 i apple-touch 180, nowa wersja pozioma (znak + DOMEL + hodowla drobiu) na jasne i ciemne tło, og-image przeliczony.
 
