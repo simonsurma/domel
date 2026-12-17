@@ -1084,11 +1084,12 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
           <span class="done__tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>
           <div>
             <h3 class="done__h" id="order-done-h">Twoje zapytanie jest gotowe</h3>
-            <p class="done__p">Formularz nie wysyła wiadomości sam. <strong>Skopiuj treść</strong> poniżej i wyślij ją na <a href="mailto:domel6666@interia.pl">domel6666@interia.pl</a> - albo kliknij <strong>Wyślij e-mailem</strong>, żeby otworzyć program pocztowy z gotową treścią.</p>
+            <p class="done__p">Formularz nie wysyła wiadomości sam. Kliknij <strong>Wyślij na WhatsApp</strong> albo <strong>Wyślij e-mailem</strong> - możesz też skopiować treść poniżej i wysłać ją na <a href="mailto:domel6666@interia.pl">domel6666@interia.pl</a>.</p>
           </div>
         </div>
         <div class="done__acts">
           <button class="btn btn--yellow btn--sm done__copy" type="button">Kopiuj treść</button>
+          <a class="btn btn--primary btn--sm done__wa" href="#" target="_blank" rel="noopener">Wyślij na WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.2A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9 8.6c.3-.1.6 0 .8.4l.7 1.3c.1.3.1.6-.1.8l-.5.6c.5 1 1.3 1.8 2.3 2.3l.6-.5c.2-.2.5-.2.8-.1l1.3.7c.4.2.5.5.4.8-.3.9-1.2 1.3-2.1 1.1-2.7-.6-4.8-2.7-5.4-5.4-.2-.9.3-1.8 1.2-2z"/></svg></a>
           <a class="btn btn--outline btn--sm done__mail" href="mailto:domel6666@interia.pl">Wyślij e-mailem</a>
           <a class="btn btn--outline btn--sm" href="tel:+48518178466">Zadzwoń 518 178 466</a>
         </div>
@@ -1269,11 +1270,12 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
           <span class="done__tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>
           <div>
             <h3 class="done__h" id="contact-done-h">Twoja wiadomość jest gotowa</h3>
-            <p class="done__p">Formularz nie wysyła wiadomości sam. <strong>Skopiuj treść</strong> poniżej i wyślij ją na <a href="mailto:domel6666@interia.pl">domel6666@interia.pl</a> - albo kliknij <strong>Wyślij e-mailem</strong>, żeby otworzyć program pocztowy z gotową treścią.</p>
+            <p class="done__p">Formularz nie wysyła wiadomości sam. Kliknij <strong>Wyślij na WhatsApp</strong> albo <strong>Wyślij e-mailem</strong> - możesz też skopiować treść poniżej i wysłać ją na <a href="mailto:domel6666@interia.pl">domel6666@interia.pl</a>.</p>
           </div>
         </div>
         <div class="done__acts">
           <button class="btn btn--yellow btn--sm done__copy" type="button">Kopiuj treść</button>
+          <a class="btn btn--primary btn--sm done__wa" href="#" target="_blank" rel="noopener">Wyślij na WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.2A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9 8.6c.3-.1.6 0 .8.4l.7 1.3c.1.3.1.6-.1.8l-.5.6c.5 1 1.3 1.8 2.3 2.3l.6-.5c.2-.2.5-.2.8-.1l1.3.7c.4.2.5.5.4.8-.3.9-1.2 1.3-2.1 1.1-2.7-.6-4.8-2.7-5.4-5.4-.2-.9.3-1.8 1.2-2z"/></svg></a>
           <a class="btn btn--outline btn--sm done__mail" href="mailto:domel6666@interia.pl">Wyślij e-mailem</a>
           <a class="btn btn--outline btn--sm" href="tel:+48518178466">Zadzwoń 518 178 466</a>
         </div>
@@ -1782,10 +1784,13 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
     var panel=doneId?$('#'+doneId):null;
     function showDone(text, subject, statusText){
       if(!panel){ return; }
-      var pre=$('.done__pre',panel), mail=$('.done__mail',panel), st=$('.done__status',panel);
+      var pre=$('.done__pre',panel), mail=$('.done__mail',panel), wa=$('.done__wa',panel), st=$('.done__status',panel);
       if(pre) pre.textContent=text;
       if(mail && CFG.email){
         mail.href='mailto:'+CFG.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+      }
+      if(wa && CFG.phone){
+        wa.href='https://wa.me/'+CFG.phone.replace(/\D/g,'')+'?text='+encodeURIComponent(text);
       }
       if(st) st.textContent=statusText||'';
       form.hidden=true;
