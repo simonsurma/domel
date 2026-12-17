@@ -326,6 +326,19 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 @media (max-width:430px){.mobnav a{font-size:.53rem}}
 @media (max-width:359px){.mobnav a{font-size:.5rem}.mobnav a svg{width:17px;height:17px}}
 
+/* login & cloud sync */
+body.is-auth .hdr, body.is-auth main, body.is-auth .mobnav{display:none}
+body.is-auth{padding-bottom:0}
+.login{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:22px 16px;background:var(--ivory)}
+.login__box{width:min(420px,100%);background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow-m);padding:22px 18px}
+.login__box h1{font-size:1.5rem;margin-bottom:6px}
+.login__box p{font-size:.88rem;color:var(--ink-70);margin-bottom:14px}
+.login__box .form{display:grid;gap:10px}
+.sync{font-size:.7rem;font-weight:600;color:var(--green-700);white-space:nowrap}
+.sync--saving{color:var(--ink-55)}
+.sync--error{color:var(--red)}
+@media (max-width:760px){.sync{display:none}}
+
 /* dialog */
 dialog.dlg{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));max-width:none;background:var(--card);color:var(--ink);box-shadow:var(--shadow-m);margin:auto}
 dialog.dlg::backdrop{background:rgba(14,35,23,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
@@ -349,7 +362,26 @@ dialog.dlg::backdrop{background:rgba(14,35,23,.55);backdrop-filter:blur(2px);-we
 @keyframes toastIn{from{opacity:0;transform:translateY(8px)}}
 </style>
 </head>
-<body>
+<body class="is-auth">
+
+<div id="login" class="login">
+  <div class="login__box">
+    <h1>DOMEL - stany i sprzedaż</h1>
+    <p>Zaloguj się, żeby zobaczyć dane hodowli. Wpisy z telefonu i komputera są wspólne.</p>
+    <form class="form" id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">E-mail</label>
+        <input class="input" type="email" id="loginEmail" autocomplete="username" required value="domel6666@interia.pl">
+      </div>
+      <div class="field">
+        <label for="loginPass">Hasło</label>
+        <input class="input" type="password" id="loginPass" autocomplete="current-password" required>
+      </div>
+      <p class="form-err" id="loginErr" role="alert" hidden></p>
+      <button type="submit" class="btn btn--primary btn--full" id="loginBtn">Zaloguj się</button>
+    </form>
+  </div>
+</div>
 
 <header class="hdr">
   <div class="hdr__in">
@@ -366,6 +398,7 @@ dialog.dlg::backdrop{background:rgba(14,35,23,.55);backdrop-filter:blur(2px);-we
       <a class="navtab" href="#historia" data-nav="historia">Historia</a>
       <a class="navtab" href="#statystyki" data-nav="statystyki">Statystyki</a>
     </nav>
+    <span class="sync" id="syncBadge" aria-live="polite"></span>
     <button type="button" class="hdr__data" id="dataBtn" aria-label="Dane aplikacji: wyczyść wpisy">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
       <span>Dane</span>
@@ -808,6 +841,13 @@ dialog.dlg::backdrop{background:rgba(14,35,23,.55);backdrop-filter:blur(2px);-we
 'use strict';
 
 var LS_KEY = 'domel_stany_v1';
+var SESSION_KEY = 'domel_session_v1';
+var LAST_EMAIL_KEY = 'domel_email_v1';
+var CLOUD = {
+  url: 'https://svqdgpirksbtvnrjjnao.supabase.co',
+  key: 'sb_publishable_OxOg_BNihHKlEpmSSd4V9g_d314rnHi',
+  table: 'domel_state'
+};
 var LOW_STOCK = 20;
 var CHANNELS = ['Telefon','OLX','WhatsApp','Inne'];
 
@@ -901,7 +941,7 @@ function uid(){ return 'id_' + Date.now().toString(36) + '_' + Math.random().toS
 function defaultTypes(){ return DEFAULT_TYPES.map(function(t){ return t.name; }); }
 function emptyDb(){ return {types: defaultTypes(), deliveries: [], sales: [], losses: [], orders: []}; }
 
-function save(){
+function saveLocal(){
   try{
     localStorage.setItem(LS_KEY, JSON.stringify(db));
   }catch(e){
@@ -910,6 +950,10 @@ function save(){
       toast('Nie udało się zapisać danych w tej przeglądarce.', true);
     }
   }
+}
+function save(){
+  saveLocal();
+  schedulePush();
 }
 
 function normalizeDb(data){
@@ -940,15 +984,238 @@ function normalizeDb(data){
   };
 }
 
-function load(){
+function readLocalDb(){
   var raw = null;
   try{ raw = localStorage.getItem(LS_KEY); }catch(e){ raw = null; }
-  if(raw === null){ db = emptyDb(); return; }
+  if(raw === null) return null;
+  try{ return normalizeDb(JSON.parse(raw)); }catch(e){ return null; }
+}
+function load(){
+  var ld = readLocalDb();
+  db = ld || emptyDb();
+}
+
+/* ---------- chmura (Supabase) ---------- */
+var session = null;
+var cloudUpdatedAt = null;
+var pushTimer = null;
+var pushBusy = false;
+var pushAgain = false;
+var cloudState = 'idle';
+var cloudBooted = false;
+
+function readSession(){
+  try{ return JSON.parse(localStorage.getItem(SESSION_KEY)); }catch(e){ return null; }
+}
+function saveSession(s){
+  session = s || null;
   try{
-    db = normalizeDb(JSON.parse(raw));
-  }catch(e){
-    db = emptyDb();
+    if(session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    else localStorage.removeItem(SESSION_KEY);
+  }catch(e){}
+}
+function apiHeaders(extra){
+  var h = {'apikey': CLOUD.key};
+  if(session && session.access_token) h['Authorization'] = 'Bearer ' + session.access_token;
+  if(extra) Object.keys(extra).forEach(function(k){ h[k] = extra[k]; });
+  return h;
+}
+function setSync(state, text){
+  cloudState = state || 'idle';
+  var el = $('#syncBadge');
+  if(!el) return;
+  el.classList.remove('sync--saving','sync--error');
+  if(cloudState === 'saving'){ el.textContent = 'Zapisuję...'; el.classList.add('sync--saving'); }
+  else if(cloudState === 'error'){ el.textContent = 'Brak zapisu do chmury'; el.classList.add('sync--error'); }
+  else if(cloudState === 'saved'){ el.textContent = text || 'Zapisano w chmurze'; }
+  else { el.textContent = text || ''; }
+}
+async function authFetch(path, opts, retried){
+  opts = opts || {};
+  var res = await fetch(CLOUD.url + path, Object.assign({}, opts, {headers: apiHeaders(opts.headers || {})}));
+  if(res.status === 401 && !retried && session && session.refresh_token){
+    var ok = await tryRefresh();
+    if(ok) return authFetch(path, opts, true);
   }
+  if(res.status === 401) throw new Error('AUTH');
+  return res;
+}
+async function tryRefresh(){
+  try{
+    var res = await fetch(CLOUD.url + '/auth/v1/token?grant_type=refresh_token', {
+      method:'POST', headers: {'apikey': CLOUD.key, 'Content-Type': 'application/json'},
+      body: JSON.stringify({refresh_token: session.refresh_token})
+    });
+    if(!res.ok) return false;
+    var j = await res.json();
+    saveSession({access_token: j.access_token, refresh_token: j.refresh_token,
+      expires_at: Date.now() + (Number(j.expires_in) || 3600) * 1000, email: session.email});
+    return true;
+  }catch(e){ return false; }
+}
+async function loginCloud(email, password){
+  var res;
+  try{
+    res = await fetch(CLOUD.url + '/auth/v1/token?grant_type=password', {
+      method:'POST', headers: {'apikey': CLOUD.key, 'Content-Type': 'application/json'},
+      body: JSON.stringify({email: email, password: password})
+    });
+  }catch(e){ throw new Error('Brak połączenia z internetem - spróbuj ponownie.'); }
+  var j = {};
+  try{ j = await res.json(); }catch(e){}
+  if(!res.ok){
+    if(j.error_code === 'invalid_credentials' || j.error === 'invalid_grant' || res.status === 400) throw new Error('Nieprawidłowy e-mail lub hasło.');
+    if(res.status === 429) throw new Error('Za dużo prób logowania - spróbuj za chwilę.');
+    throw new Error(j.error_description || j.msg || j.message || 'Nie udało się zalogować.');
+  }
+  saveSession({access_token: j.access_token, refresh_token: j.refresh_token,
+    expires_at: Date.now() + (Number(j.expires_in) || 3600) * 1000,
+    email: (j.user && j.user.email) || email});
+  try{ localStorage.setItem(LAST_EMAIL_KEY, (j.user && j.user.email) || email); }catch(e){}
+}
+async function cloudPull(){
+  var res = await authFetch('/rest/v1/' + CLOUD.table + '?id=eq.1&select=data,updated_at');
+  if(!res.ok) throw new Error('Błąd pobierania danych (' + res.status + ').');
+  var arr = await res.json();
+  return (arr && arr.length) ? arr[0] : null;
+}
+async function cloudPush(){
+  var res = await authFetch('/rest/v1/' + CLOUD.table + '?on_conflict=id', {
+    method:'POST',
+    headers:{'Content-Type':'application/json', 'Prefer':'resolution=merge-duplicates,return=representation'},
+    body: JSON.stringify({id:1, data: db, updated_at: new Date().toISOString()})
+  });
+  if(!res.ok) throw new Error('Błąd zapisu (' + res.status + ').');
+  var rows = await res.json();
+  if(rows && rows[0] && rows[0].updated_at) cloudUpdatedAt = rows[0].updated_at;
+  setSync('saved');
+}
+function schedulePush(){
+  if(!session) return;
+  if(pushTimer) clearTimeout(pushTimer);
+  pushTimer = setTimeout(function(){ pushTimer = null; doPush(); }, 450);
+}
+async function doPush(){
+  if(!session) return;
+  if(pushBusy){ pushAgain = true; return; }
+  pushBusy = true;
+  setSync('saving');
+  try{ await cloudPush(); }
+  catch(e){
+    setSync('error');
+    if(e.message === 'AUTH'){ handleSessionExpired(); }
+    else toast('Nie udało się zapisać w chmurze - wpisy są na tym urządzeniu, spróbuję ponownie.', true);
+  }
+  pushBusy = false;
+  if(pushAgain){ pushAgain = false; doPush(); }
+}
+function handleSessionExpired(){
+  saveSession(null);
+  $('#login').hidden = false;
+  document.body.classList.add('is-auth');
+  showLogin('Sesja wygasła - zaloguj się ponownie.');
+}
+function showLogin(msg){
+  $('#login').hidden = false;
+  document.body.classList.add('is-auth');
+  var err = $('#loginErr');
+  if(err){ if(msg){ err.textContent = msg; err.hidden = false; } else { err.hidden = true; err.textContent = ''; } }
+  var em = $('#loginEmail');
+  if(em){ try{ var last = localStorage.getItem(LAST_EMAIL_KEY); if(last) em.value = last; }catch(e){} }
+  setTimeout(function(){ var p = $('#loginPass'); if(p) { try{ p.focus(); }catch(e){} } }, 60);
+}
+function startUI(){
+  document.body.classList.remove('is-auth');
+  $('#login').hidden = true;
+  rebuildTypeSelects();
+  renderAll();
+  showScreen(location.hash.slice(1) || 'stan');
+}
+async function bootCloud(){
+  if(cloudBooted) return;
+  cloudBooted = true;
+  session = readSession();
+  if(!CLOUD || !CLOUD.url || !CLOUD.key){
+    load(); startUI(); return;
+  }
+  if(session && session.access_token){
+    try{
+      var row = await cloudPull();
+      if(row){
+        db = normalizeDb(row.data || {});
+        cloudUpdatedAt = row.updated_at || null;
+        saveLocal();
+      } else {
+        var ld = readLocalDb();
+        db = ld || emptyDb();
+        try{ await cloudPush(); }catch(e){}
+      }
+      startUI();
+      setSync('saved');
+    }catch(e){
+      if(e.message === 'AUTH'){ handleSessionExpired(); }
+      else {
+        load(); startUI();
+        setSync('error');
+        toast('Brak połączenia z chmurą - działam na danych z tego urządzenia.', true);
+      }
+    }
+  } else {
+    showLogin();
+  }
+}
+async function syncPull(){
+  if(!session || pushBusy || pushTimer) return;
+  try{
+    var row = await cloudPull();
+    if(row && row.updated_at && row.updated_at !== cloudUpdatedAt){
+      db = normalizeDb(row.data || {});
+      cloudUpdatedAt = row.updated_at;
+      saveLocal(); rebuildTypeSelects(); renderAll(); setSync('saved');
+    }
+  }catch(e){ if(e.message === 'AUTH') handleSessionExpired(); }
+}
+async function onLoginSubmit(e){
+  e.preventDefault();
+  var email = $('#loginEmail').value.trim();
+  var pass = $('#loginPass') ? $('#loginPass').value : '';
+  var err = $('#loginErr');
+  var btn = $('#loginBtn');
+  if(err){ err.hidden = true; err.textContent = ''; }
+  if(!email || !pass){ if(err){ err.textContent = 'Podaj e-mail i hasło.'; err.hidden = false; } return; }
+  if(btn){ btn.disabled = true; btn.textContent = 'Logowanie...'; }
+  try{
+    await loginCloud(email, pass);
+    $('#loginPass').value = '';
+    var row = await cloudPull();
+    if(row){
+      db = normalizeDb(row.data || {});
+      cloudUpdatedAt = row.updated_at || null;
+      saveLocal();
+    } else {
+      var ld = readLocalDb();
+      db = ld || emptyDb();
+      try{ await cloudPush(); }catch(ex){}
+    }
+    startUI();
+    setSync('saved');
+    toast('Zalogowano.');
+  }catch(ex){
+    if(err){ err.textContent = (ex && ex.message) ? ex.message : 'Nie udało się zalogować.'; err.hidden = false; }
+  }finally{
+    if(btn){ btn.disabled = false; btn.textContent = 'Zaloguj się'; }
+  }
+}
+async function doLogout(){
+  var tok = session && session.access_token;
+  if(tok){
+    try{ await fetch(CLOUD.url + '/auth/v1/logout', {method:'POST', headers: {'apikey': CLOUD.key, 'Authorization': 'Bearer ' + tok}}); }catch(e){}
+  }
+  saveSession(null);
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  db = emptyDb();
+  showLogin();
+  toast('Wylogowano.');
 }
 
 /* ---------- computations ---------- */
@@ -1792,12 +2059,15 @@ function openRealizeDialog(orderId){
 /* ---------- data management ---------- */
 function openDataDialog(){
   var count = db.deliveries.length + db.sales.length + db.losses.length + db.orders.length;
+  var st = cloudState === 'saving' ? 'Zapisuję zmiany...' : cloudState === 'error' ? 'Brak zapisu do chmury - sprawdź internet' : 'Zapisano w chmurze';
   showDialog({
     title: 'Dane aplikacji',
-    html: '<p>Wpisy zapisują się tylko w tej przeglądarce (pamięć lokalna urządzenia) - nic nie trafia do internetu i nie widać ich na innych telefonach czy komputerach.</p>' +
+    html: '<p>Dane zapisują się w chmurze (Supabase) i na tym urządzeniu - po zalogowaniu na telefonie i komputerze widać te same wpisy.</p>' +
+      '<p>Konto: <strong>' + esc((session && session.email) || '') + '</strong><br>' + esc(st) + '</p>' +
       '<p>Wpisów w bazie: <strong>' + fmtInt(count) + '</strong>.</p>',
     actions: [
       {label:'Wyczyść wszystkie dane', cls:'btn--danger', onClick: clearAllData},
+      {label:'Wyloguj', cls:'btn--outline', onClick: doLogout},
       {label:'Zamknij', cls:'btn--outline'}
     ]
   });
@@ -2148,6 +2418,7 @@ function renderAll(){
 /* ---------- navigation ---------- */
 var SCREENS = ['stan','start','dostawa','sprzedaz','upadki','zamowienia','historia','statystyki'];
 function showScreen(name){
+  if(!db) return;
   if(SCREENS.indexOf(name) === -1) name = 'stan';
   if(name === 'start') renderStart();
   $$('.screen').forEach(function(s){ s.hidden = s.dataset.screen !== name; });
@@ -2160,8 +2431,6 @@ function showScreen(name){
 
 /* ---------- init ---------- */
 function init(){
-  load();
-  rebuildTypeSelects();
   var t = todayISO();
   ['deliveryDate','saleDate','lossDate','orderPickup','reportDate'].forEach(function(id){
     var el = document.getElementById(id);
@@ -2262,8 +2531,10 @@ function init(){
     showScreen(location.hash.slice(1));
   });
 
-  renderAll();
-  showScreen(location.hash.slice(1) || 'stan');
+  $('#loginForm').addEventListener('submit', onLoginSubmit);
+  window.addEventListener('online', function(){ if(session) doPush(); });
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') syncPull(); });
+  bootCloud();
 }
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
