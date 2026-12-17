@@ -308,6 +308,14 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
 .why__item p{font-size:.95rem;color:var(--ink-70);max-width:46ch}
 .why__item svg{width:22px;height:22px;color:var(--green-700);margin-bottom:.55rem}
 @media (max-width:860px){.why{grid-template-columns:1fr}.why__aside{position:static}.why__media{display:none}}
+/* więcej o nas - OLX */
+.more{padding:clamp(2.2rem,4.5vw,3.4rem) 0;background:var(--cream)}
+.more__box{display:flex;align-items:center;justify-content:space-between;gap:clamp(1.4rem,4vw,3.5rem);background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(1.4rem,3vw,2.4rem) clamp(1.5rem,3.2vw,2.6rem);box-shadow:var(--shadow-s)}
+.more__k{font-size:.73rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--green-600);margin-bottom:.6rem}
+.more__h{font-size:clamp(1.5rem,2.6vw,2.1rem);max-width:22ch}
+.more__p{margin-top:.6rem;font-size:.95rem;color:var(--ink-70);max-width:54ch}
+.more__btn{flex:0 0 auto;white-space:nowrap}
+@media (max-width:760px){.more__box{flex-direction:column;align-items:flex-start}.more__btn{width:100%}}
 
 /* ---------- transport ---------- */
 .tr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,1.8rem)}
@@ -621,6 +629,9 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
         518 178 466
       </a>
+      <a class="btn btn--yellow" href="https://www.olx.pl/oferty/uzytkownik/1Q5s3C/" target="_blank" rel="noopener">Zobacz oferty na OLX
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
     </div>
     <ul class="hero__facts">
       <li class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>7 gatunków drobiu</li>
@@ -898,6 +909,22 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
         </div>
       </li>
     </ul>
+  </div>
+</section>
+
+<!-- WIĘCEJ O NAS -->
+<section class="more" id="wiecej-o-nas">
+  <div class="wrap">
+    <div class="more__box rev">
+      <div>
+        <p class="more__k">Więcej o nas</p>
+        <h2 class="more__h">Zobacz nasze bieżące oferty na OLX</h2>
+        <p class="more__p">Na OLX publikujemy aktualne partie drobiu z własnego odchowu - pisklęta, kaczki, gęsi i kury. Zajrzyj, żeby zobaczyć, co teraz mamy w hali.</p>
+      </div>
+      <a class="btn btn--yellow more__btn" href="https://www.olx.pl/oferty/uzytkownik/1Q5s3C/" target="_blank" rel="noopener">Zobacz oferty na OLX
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1322,6 +1349,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
         <ul>
           <li><a href="#oferta">Oferta</a></li>
           <li><a href="#zamowienie">Jak zamówić</a></li>
+          <li><a href="https://www.olx.pl/oferty/uzytkownik/1Q5s3C/" target="_blank" rel="noopener">Nasze oferty na OLX</a></li>
           <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
           <li><a href="regulamin.html">Regulamin</a></li>
           <li><a href="polityka-prywatnosci.html#cookies">Polityka cookies</a></li>
