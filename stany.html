@@ -386,7 +386,7 @@ body.is-auth{padding-bottom:0}
 @media (max-width:760px){.sync{display:none}}
 
 /* dialog */
-dialog.dlg{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));max-width:none;background:var(--card);color:var(--ink);box-shadow:var(--shadow-m);margin:auto}
+dialog.dlg{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100svh - 24px);overflow:auto;background:var(--card);color:var(--ink);box-shadow:var(--shadow-m);margin:auto}
 dialog.dlg::backdrop{background:rgba(14,35,23,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .dlg__in{padding:20px 18px 18px}
 @media (min-width:600px){.dlg__in{padding:24px 24px 20px}}
@@ -406,6 +406,59 @@ dialog.dlg::backdrop{background:rgba(14,35,23,.55);backdrop-filter:blur(2px);-we
 .toast--err{background:var(--red)}
 .toast.is-out{opacity:0;transition:opacity .3s}
 @keyframes toastIn{from{opacity:0;transform:translateY(8px)}}
+
+/* multi-item deliveries & orders */
+.scr-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card__tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.items-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.items-head .btn{min-height:38px;padding:0 12px}
+.ditems__labels{display:none}
+.ditems{display:grid;gap:7px;margin-top:6px}
+.ditem{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.55fr) minmax(0,.78fr) 44px;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0}
+.ditem .input,.ditem select{min-height:44px;font-size:.92rem;padding-left:10px;min-width:0}
+.ditem select{padding-right:28px;background-position:right 8px center}
+.ditem--bad{border-color:rgba(146,17,27,.55);background:var(--red-soft)}
+.is-invalid{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(146,17,27,.12)!important}
+@media (min-width:620px){
+  .ditems__labels{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.55fr) minmax(0,.78fr) 44px;gap:6px;padding:0 8px}
+  .ditems__labels span{font-size:.66rem;font-weight:700;letter-spacing:.02em;color:var(--ink-70)}
+}
+@media (max-width:619px){
+  .ditem{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"type type del" "qty price del";row-gap:6px}
+  .ditem__type{grid-area:type}
+  .ditem__qty{grid-area:qty}
+  .ditem__price{grid-area:price}
+  .ditem__del{grid-area:del;align-self:center}
+}
+.hint--scan{grid-column:1/-1;background:var(--green-50);border:1px solid rgba(47,107,69,.2);color:var(--green-900);font-weight:600;padding:8px 10px;border-radius:10px;margin:0;font-size:.8rem}
+.hint--scan.is-warn{background:var(--amber-soft);border-color:rgba(247,179,36,.55);color:var(--amber-dark)}
+.op__items{display:grid;gap:3px;margin-top:5px}
+.op__item{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:.78rem;color:var(--ink-70);line-height:1.35}
+.op__item b{color:var(--ink);font-weight:700}
+.op__item .p{color:var(--green-700);font-weight:600;font-variant-numeric:tabular-nums}
+.order__items{display:grid;gap:3px;margin-top:3px}
+.order__item{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:.84rem;color:var(--ink-70)}
+.order__item b{color:var(--ink);font-weight:700}
+.order__item .p{color:var(--green-700);font-weight:600;font-variant-numeric:tabular-nums}
+.order__total{font-size:.78rem;color:var(--ink-55);margin-top:2px}
+.import-panel{margin-top:14px}
+.import-panel h3{font-size:1.16rem;margin-bottom:4px}
+.import-panel .sub{font-size:.82rem;color:var(--ink-55);margin-bottom:6px}
+.import-table-wrap{overflow-x:auto;border:1px solid var(--line-soft);border-radius:12px;margin:10px 0}
+.itable{width:100%;border-collapse:collapse;font-size:.78rem;min-width:660px}
+.itable th{text-align:left;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-55);padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.itable td{padding:7px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top;font-variant-numeric:tabular-nums}
+.itable tr:last-child td{border-bottom:0}
+.itable tr.is-bad td{background:var(--red-soft)}
+.itable .i-ok{color:var(--green-700);font-weight:700}
+.itable .i-bad{color:var(--red);font-weight:600}
+.import-msg{font-size:.84rem;color:var(--ink-70);margin:8px 0;line-height:1.45}
+.import-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.import-merge{display:flex;gap:8px;align-items:center;font-size:.86rem;font-weight:600;color:var(--ink);margin-top:8px;cursor:pointer}
+.import-merge input{width:20px;height:20px;flex-shrink:0;accent-color:var(--green-700)}
+.rz-items{display:grid;gap:9px;margin:10px 0}
+.rz-item{display:grid;gap:4px;font-size:.86rem;color:var(--ink)}
+.rz-items .field{margin-top:0}
 </style>
 </head>
 <body class="is-auth">
@@ -528,24 +581,30 @@ dialog.dlg::backdrop{background:rgba(14,35,23,.55);backdrop-filter:blur(2px);-we
       <div>
         <p class="eyebrow">Przyjęcie partii</p>
         <h2 id="h-dostawa">Dostawa</h2>
-        <p class="sub">Wpisz, ile sztuk przyjechało. Dostawa tworzy nową partię i dodaje sztuki do stanu.</p>
+        <p class="sub">Wpisz, ile sztuk przyjechało - jedna dostawa może mieć kilka typów drobiu, każdy w swojej cenie. Dostawa tworzy partie i dodaje sztuki do stanu.</p>
+      </div>
+      <div class="scr-tools">
+        <button type="button" class="btn btn--outline btn--sm" id="importBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10"/><path d="m7.5 14.5 4.5-4.5 4.5 4.5"/><path d="M4 4h16"/></svg>Import z pliku
+        </button>
+        <input type="file" id="importFile" accept=".csv,text/csv,.txt" hidden>
       </div>
     </div>
     <div class="split">
       <div class="card">
-        <div class="card__head"><h3 class="card__title">Nowa dostawa</h3></div>
+        <div class="card__head">
+          <h3 class="card__title">Nowa dostawa</h3>
+          <div class="card__tools">
+            <button type="button" class="btn btn--secondary btn--sm" id="scanBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 12h8M8 9h5"/><rect x="6" y="7" width="12" height="10" rx="1.5"/></svg>Skanuj fakturę
+            </button>
+            <input type="file" id="scanFile" accept="image/*,application/pdf" hidden>
+          </div>
+        </div>
         <form class="form" id="deliveryForm" novalidate>
           <div class="field">
             <label for="deliveryDate">Data dostawy</label>
             <input class="input" type="date" id="deliveryDate" required>
-          </div>
-          <div class="field">
-            <label for="deliveryType">Typ drobiu</label>
-            <select id="deliveryType" data-typesel required></select>
-          </div>
-          <div class="field">
-            <label for="deliveryQty">Ilość (szt.)</label>
-            <input class="input" type="number" id="deliveryQty" inputmode="numeric" min="1" step="1" placeholder="np. 1000" required>
           </div>
           <div class="field">
             <label for="deliverySupplier">Dostawca (opcjonalnie)</label>
@@ -553,8 +612,18 @@ dialog.dlg::backdrop{background:rgba(14,35,23,.55);backdrop-filter:blur(2px);-we
           </div>
           <div class="field field--full">
             <label for="deliveryNote">Uwagi (opcjonalnie)</label>
-            <input class="input" type="text" id="deliveryNote" maxlength="140" placeholder="np. partia kaczek, wolna od wad" autocomplete="off">
+            <input class="input" type="text" id="deliveryNote" maxlength="140" placeholder="np. faktura 12/2026" autocomplete="off">
           </div>
+          <div class="field field--full">
+            <div class="items-head">
+              <span class="label">Pozycje dostawy</span>
+              <button type="button" class="btn btn--outline btn--sm" id="addDeliveryItem">+ Dodaj pozycję</button>
+            </div>
+            <div class="ditems__labels" aria-hidden="true"><span>Typ drobiu</span><span>Ilość (szt.)</span><span>Cena netto (zł/szt.)</span><span></span></div>
+            <div class="ditems" id="deliveryItems"></div>
+          </div>
+          <p class="hint hint--scan" id="scanBusy" hidden></p>
+          <p class="hint hint--scan" id="scanNote" hidden></p>
           <p class="form-err" id="deliveryErr" role="alert" hidden></p>
           <div class="form__submit">
             <button type="submit" class="btn btn--primary btn--full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dodaj dostawę</button>
@@ -569,6 +638,7 @@ dialog.dlg::backdrop{background:rgba(14,35,23,.55);backdrop-filter:blur(2px);-we
         <div id="recentDeliveries"></div>
       </div>
     </div>
+    <div class="card import-panel" id="importPanel" hidden></div>
   </section>
 
   <!-- SPRZEDAZ -->
@@ -703,21 +773,21 @@ dialog.dlg::backdrop{background:rgba(14,35,23,.55);backdrop-filter:blur(2px);-we
             <input class="input" type="tel" id="orderPhone" inputmode="tel" maxlength="24" placeholder="np. 600 123 456" autocomplete="off">
           </div>
           <div class="field">
-            <label for="orderType">Typ drobiu</label>
-            <select id="orderType" data-typesel required></select>
-          </div>
-          <div class="field">
-            <label for="orderQty">Ilość (szt.)</label>
-            <input class="input" type="number" id="orderQty" inputmode="numeric" min="1" step="1" placeholder="np. 30" required>
-            <p class="hint" id="orderAvail"></p>
-          </div>
-          <div class="field">
             <label for="orderPickup">Termin odbioru</label>
             <input class="input" type="date" id="orderPickup" required>
           </div>
           <div class="field field--full">
             <label for="orderNote">Uwagi (opcjonalnie)</label>
             <input class="input" type="text" id="orderNote" maxlength="140" placeholder="np. odbiór po południu" autocomplete="off">
+          </div>
+          <div class="field field--full">
+            <div class="items-head">
+              <span class="label">Pozycje zamówienia</span>
+              <button type="button" class="btn btn--outline btn--sm" id="addOrderItem">+ Dodaj pozycję</button>
+            </div>
+            <div class="ditems__labels" aria-hidden="true"><span>Typ drobiu</span><span>Ilość (szt.)</span><span>Cena za szt. (zł)</span><span></span></div>
+            <div class="ditems" id="orderItems"></div>
+            <p class="hint" id="orderAvail"></p>
           </div>
           <p class="form-err" id="orderErr" role="alert" hidden></p>
           <div class="form__submit">
@@ -1069,6 +1139,47 @@ function save(){
   schedulePush();
 }
 
+function normTxt(s){
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/ł/g, 'l')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ').trim();
+}
+function cleanPrice(v){
+  if(v === null || v === undefined || v === '') return null;
+  var n = Number(String(v).replace(',', '.'));
+  if(!isFinite(n) || n < 0) return null;
+  return n;
+}
+function cleanItem(it){
+  if(!it || typeof it !== 'object') return null;
+  if(typeof it.type !== 'string' || !it.type.trim()) return null;
+  var qty = Math.max(0, Math.round(Number(it.qty)||0));
+  if(!(qty > 0)) return null;
+  return {type: it.type.trim(), qty: qty, price: cleanPrice(it.price)};
+}
+function itemsOf(x){
+  if(!x || typeof x !== 'object') return [];
+  if(Array.isArray(x.items)){
+    return x.items.map(cleanItem).filter(Boolean);
+  }
+  if(typeof x.type === 'string' && x.type){
+    var it = cleanItem({type:x.type, qty:x.qty, price:x.price});
+    return it ? [it] : [];
+  }
+  return [];
+}
+function itemsQty(items){ return (items || []).reduce(function(s,it){ return s + (Number(it.qty)||0); }, 0); }
+function itemsTotal(items){
+  return (items || []).reduce(function(s,it){
+    return s + ((it.price !== null && it.price !== undefined && isFinite(it.price)) ? it.qty * it.price : 0);
+  }, 0);
+}
+function itemsHavePrice(items){ return (items || []).some(function(it){ return it.price !== null && it.price !== undefined && isFinite(it.price); }); }
+function itemsShort(items){
+  return (items || []).map(function(it){ return it.type + ' ' + fmtInt(it.qty) + ' szt.'; }).join(', ');
+}
+
 function normalizeDb(data){
   var arr = function(x){ return Array.isArray(x) ? x : []; };
   var types = (Array.isArray(data && data.types) && data.types.length)
@@ -1083,11 +1194,46 @@ function normalizeDb(data){
       return x;
     });
   }
-  var orders = arr(data && data.orders).filter(function(o){ return o && typeof o === 'object' && typeof o.type === 'string'; }).map(function(o){
-    o.qty = Math.max(0, Math.round(Number(o.qty)||0));
-    if(o.status !== 'zrealizowane') o.status = 'oczekuje';
-    return o;
-  });
+  function cleanDeliveries(list){
+    return arr(list).map(function(d){
+      if(!d || typeof d !== 'object') return null;
+      var items = itemsOf(d);
+      if(!items.length) return null;
+      var out = {
+        id: d.id || uid(),
+        date: isISODate(d.date) ? d.date : todayISO(),
+        supplier: typeof d.supplier === 'string' ? d.supplier : '',
+        note: typeof d.note === 'string' ? d.note : '',
+        items: items,
+        createdAt: Number(d.createdAt) || 0
+      };
+      if(d.opening) out.opening = true;
+      return out;
+    }).filter(Boolean);
+  }
+  function cleanOrders(list){
+    return arr(list).map(function(o){
+      if(!o || typeof o !== 'object') return null;
+      var items = itemsOf(o);
+      if(!items.length) return null;
+      var out = {
+        id: o.id || uid(),
+        client: typeof o.client === 'string' ? o.client : '',
+        phone: typeof o.phone === 'string' ? o.phone : '',
+        items: items,
+        pickupDate: isISODate(o.pickupDate) ? o.pickupDate : '',
+        status: o.status === 'zrealizowane' ? 'zrealizowane' : 'oczekuje',
+        note: typeof o.note === 'string' ? o.note : '',
+        createdAt: Number(o.createdAt) || 0,
+        createdDate: typeof o.createdDate === 'string' ? o.createdDate : ''
+      };
+      if(o.saleId) out.saleId = o.saleId;
+      if(Array.isArray(o.saleIds)) out.saleIds = o.saleIds.slice();
+      if(o.realizedAt) out.realizedAt = o.realizedAt;
+      if(o.realizedDate) out.realizedDate = o.realizedDate;
+      return out;
+    }).filter(Boolean);
+  }
   var events = arr(data && data.events).filter(function(ev){ return ev && typeof ev === 'object' && typeof ev.title === 'string' && isISODate(ev.date); }).map(function(ev){
     ev.title = String(ev.title).trim().slice(0, 80);
     ev.time = (typeof ev.time === 'string' && /^\d{2}:\d{2}$/.test(ev.time)) ? ev.time : '';
@@ -1096,10 +1242,10 @@ function normalizeDb(data){
   }).filter(function(ev){ return ev.title; });
   return {
     types: types,
-    deliveries: cleanOps(data && data.deliveries),
+    deliveries: cleanDeliveries(data && data.deliveries),
     sales: cleanOps(data && data.sales),
     losses: cleanOps(data && data.losses),
-    orders: orders,
+    orders: cleanOrders(data && data.orders),
     events: events
   };
 }
@@ -1248,6 +1394,8 @@ function startUI(){
   document.body.classList.remove('is-auth');
   $('#login').hidden = true;
   rebuildTypeSelects();
+  resetItemRows($('#deliveryItems'));
+  resetItemRows($('#orderItems'));
   renderAll();
   showScreen(location.hash.slice(1) || 'stan');
 }
@@ -1347,19 +1495,22 @@ function cmpChron(a,b){
 function computeAll(){
   var map = new Map();
   var names = new Set(db.types);
-  ['deliveries','sales','losses','orders'].forEach(function(k){
-    db[k].forEach(function(x){ if(x && x.type) names.add(x.type); });
-  });
+  db.deliveries.forEach(function(d){ itemsOf(d).forEach(function(it){ names.add(it.type); }); });
+  db.orders.forEach(function(o){ itemsOf(o).forEach(function(it){ names.add(it.type); }); });
+  db.sales.forEach(function(s){ if(s && s.type) names.add(s.type); });
+  db.losses.forEach(function(l){ if(l && l.type) names.add(l.type); });
   names.forEach(function(name){
     map.set(name, {type:name, delivered:0, sold:0, loss:0, reserved:0, available:0, batches:[], salesValue:0, nextBatch:null, firstDelivery:null});
   });
   var dels = db.deliveries.slice().sort(cmpChron);
   dels.forEach(function(d){
-    var t = map.get(d.type);
-    if(!t) return;
-    t.delivered += d.qty;
-    t.batches.push({id:d.id, date:d.date, qty:d.qty, remaining:d.qty, supplier:d.supplier||'', opening:!!d.opening});
-    if(!t.firstDelivery) t.firstDelivery = d.date;
+    itemsOf(d).forEach(function(it){
+      var t = map.get(it.type);
+      if(!t) return;
+      t.delivered += it.qty;
+      t.batches.push({id:d.id, date:d.date, qty:it.qty, remaining:it.qty, supplier:d.supplier||'', opening:!!d.opening, price:it.price});
+      if(!t.firstDelivery) t.firstDelivery = d.date;
+    });
   });
   db.sales.forEach(function(s){
     var t = map.get(s.type);
@@ -1376,8 +1527,10 @@ function computeAll(){
   });
   db.orders.forEach(function(o){
     if(o.status === 'oczekuje'){
-      var t = map.get(o.type);
-      if(t) t.reserved += o.qty;
+      itemsOf(o).forEach(function(it){
+        var t = map.get(it.type);
+        if(t) t.reserved += it.qty;
+      });
     }
   });
   var totals = {delivered:0, sold:0, loss:0, reserved:0, available:0, salesValue:0, batches:0, typesWithData:0};
@@ -1488,7 +1641,7 @@ function showDialogError(sel, msg, focusSel){
 }
 
 /* ---------- selects ---------- */
-function typeOptionsHTML(){
+function typeOptionsHTML(includeEmpty){
   var groups = new Map();
   GROUP_ORDER.forEach(function(g){ groups.set(g, []); });
   db.types.forEach(function(name){
@@ -1496,7 +1649,7 @@ function typeOptionsHTML(){
     if(!groups.has(g)) groups.set(g, []);
     groups.get(g).push(name);
   });
-  var html = '';
+  var html = includeEmpty ? '<option value="">Wybierz typ drobiu...</option>' : '';
   GROUP_ORDER.forEach(function(g){
     var arr = groups.get(g) || [];
     if(!arr.length) return;
@@ -1509,10 +1662,18 @@ function typeOptionsHTML(){
 }
 function rebuildTypeSelects(){
   $$('select[data-typesel]').forEach(function(sel){
-    var want = sel.dataset.prev || sel.value;
-    sel.innerHTML = typeOptionsHTML();
+    var want = (sel.dataset.prev !== undefined ? sel.dataset.prev : sel.value);
+    var unknown = (want === '__unknown__' && sel.dataset.unknownName);
+    sel.innerHTML = typeOptionsHTML(want === '' || unknown);
     if(want && db.types.indexOf(want) !== -1) sel.value = want;
-    else sel.value = db.types[0];
+    else if(want === '') sel.value = '';
+    else if(unknown){
+      var opt = document.createElement('option');
+      opt.value = '__unknown__';
+      opt.textContent = 'Nieznany typ: ' + sel.dataset.unknownName;
+      sel.insertBefore(opt, sel.firstChild);
+      sel.value = '__unknown__';
+    } else sel.value = db.types[0];
     sel.dataset.prev = sel.value;
   });
   rebuildHistType();
@@ -1566,7 +1727,7 @@ function renderStan(){
   var T = stats.totals;
   $('#stanTiles').innerHTML =
     tileHTML('tile--avail', 'Dostępne', fmtInt(T.available), 'zarezerwowane: ' + fmtInt(T.reserved) + ' szt.') +
-    tileHTML('', 'Przyjęto', fmtInt(T.delivered), plCount(db.deliveries.length, 'partia', 'partie', 'partii') + ' w historii') +
+    tileHTML('', 'Przyjęto', fmtInt(T.delivered), plCount(db.deliveries.length, 'dostawa', 'dostawy', 'dostaw') + ' w historii') +
     tileHTML('', 'Sprzedano', fmtInt(T.sold), 'wartość: ' + fmtMoney(T.salesValue)) +
     tileHTML('', 'Upadki', fmtInt(T.loss), T.delivered ? Math.round(T.loss / T.delivered * 1000) / 10 + '% przyjęcia' : 'brak strat');
 
@@ -1633,24 +1794,34 @@ function typeCardHTML(t){
 function buildHistoryItems(){
   var items = [];
   db.deliveries.forEach(function(d){
-    items.push({kind:'delivery', id:d.id, date:d.date, createdAt:d.createdAt||0, type:d.type, qty:d.qty, supplier:d.supplier||'', note:d.note||'', opening:!!d.opening});
+    var its = itemsOf(d);
+    items.push({kind:'delivery', id:d.id, date:d.date, createdAt:d.createdAt||0, type:its.length ? its[0].type : '', types:its.map(function(it){ return it.type; }), items:its, qty:itemsQty(its), supplier:d.supplier||'', note:d.note||'', opening:!!d.opening});
   });
   db.sales.forEach(function(s){
-    items.push({kind:'sale', id:s.id, date:s.date, createdAt:s.createdAt||0, type:s.type, qty:s.qty, client:s.client||'', channel:s.channel||'', unitPrice:s.unitPrice, note:s.note||'', orderId:s.orderId||null});
+    items.push({kind:'sale', id:s.id, date:s.date, createdAt:s.createdAt||0, type:s.type, types:[s.type], items:[{type:s.type, qty:s.qty, price:s.unitPrice}], qty:s.qty, client:s.client||'', channel:s.channel||'', unitPrice:s.unitPrice, note:s.note||'', orderId:s.orderId||null});
   });
   db.losses.forEach(function(l){
-    items.push({kind:'loss', id:l.id, date:l.date, createdAt:l.createdAt||0, type:l.type, qty:l.qty, note:l.note||''});
+    items.push({kind:'loss', id:l.id, date:l.date, createdAt:l.createdAt||0, type:l.type, types:[l.type], items:[{type:l.type, qty:l.qty, price:null}], qty:l.qty, note:l.note||''});
   });
   db.orders.forEach(function(o){
     if(o.status === 'oczekuje'){
+      var its = itemsOf(o);
       var cd = o.createdDate || (o.createdAt ? ymd(new Date(o.createdAt)) : todayISO());
-      items.push({kind:'order', id:o.id, date:cd, createdAt:o.createdAt||0, type:o.type, qty:o.qty, client:o.client||'', phone:o.phone||'', pickupDate:o.pickupDate||'', note:o.note||''});
+      items.push({kind:'order', id:o.id, date:cd, createdAt:o.createdAt||0, type:its.length ? its[0].type : '', types:its.map(function(it){ return it.type; }), items:its, qty:itemsQty(its), client:o.client||'', phone:o.phone||'', pickupDate:o.pickupDate||'', note:o.note||''});
     }
   });
   return items;
 }
+function itemLinesHTML(items){
+  return (items || []).map(function(it){
+    var hasPrice = it.price !== null && it.price !== undefined && isFinite(it.price);
+    return '<div class="op__item"><b>' + esc(it.type) + '</b><span>' + fmtInt(it.qty) + ' szt.</span>' +
+      (hasPrice ? '<span class="p">' + fmtNum(it.price) + ' zł/szt. = ' + fmtMoney(it.qty * it.price) + '</span>' : '') +
+    '</div>';
+  }).join('');
+}
 function opRowHTML(it){
-  var ic, icCls, title, meta, qty, qtyCls, delAction, delLabel, actionsHtml = '';
+  var ic, icCls, title, meta, qty, qtyCls, delAction, delLabel, actionsHtml = '', itemsHtml = '';
   if(it.kind === 'delivery'){
     ic = '+'; icCls = 'in'; title = it.opening ? 'Stan początkowy <span class="tag tag--info">inwentura</span>' : 'Dostawa';
     var parts = [fmtDate(it.date)];
@@ -1658,6 +1829,7 @@ function opRowHTML(it){
     else if(it.supplier) parts.push('dostawca: ' + esc(it.supplier));
     if(it.note) parts.push(esc(it.note));
     meta = parts.join(' | ');
+    itemsHtml = '<div class="op__items">' + itemLinesHTML(it.items) + '</div>';
     qty = '+' + fmtInt(it.qty) + ' szt.'; qtyCls = 'in';
     delAction = 'del-delivery'; delLabel = it.opening ? 'Usuń stan początkowy' : 'Usuń dostawę';
   } else if(it.kind === 'sale'){
@@ -1673,6 +1845,7 @@ function opRowHTML(it){
     qty = '-' + fmtInt(it.qty) + ' szt.'; qtyCls = 'sale';
     delAction = 'del-sale'; delLabel = it.orderId ? 'Cofnij realizację zamówienia' : 'Usuń sprzedaż';
     if(it.orderId) title = 'Sprzedaż <span class="tag tag--info">z zamówienia</span>';
+    title += ' <span class="tag">' + esc(it.type) + '</span>';
   } else if(it.kind === 'loss'){
     ic = '−'; icCls = 'loss'; title = 'Upadki';
     var lp = [fmtDate(it.date)];
@@ -1680,6 +1853,7 @@ function opRowHTML(it){
     meta = lp.join(' | ');
     qty = '-' + fmtInt(it.qty) + ' szt.'; qtyCls = 'out';
     delAction = 'del-loss'; delLabel = 'Usuń upadki';
+    title += ' <span class="tag">' + esc(it.type) + '</span>';
   } else {
     ic = 'R'; icCls = 'order'; title = 'Zamówienie <span class="tag tag--warn">rezerwacja</span>';
     var op = ['złożone ' + fmtDate(it.date)];
@@ -1688,6 +1862,7 @@ function opRowHTML(it){
     if(it.pickupDate) op.push('odbiór: ' + fmtDateLong(it.pickupDate));
     if(it.note) op.push(esc(it.note));
     meta = op.join(' | ');
+    itemsHtml = '<div class="op__items">' + itemLinesHTML(it.items) + '</div>';
     qty = fmtInt(it.qty) + ' szt.'; qtyCls = 'order';
     actionsHtml = '<button type="button" class="btn btn--secondary btn--sm" data-action="realize-order" data-id="' + esc(it.id) + '">Zrealizuj</button>';
     delAction = 'del-order'; delLabel = 'Usuń zamówienie';
@@ -1695,8 +1870,9 @@ function opRowHTML(it){
   return '<div class="op">' +
     '<div class="op__ic op__ic--' + icCls + '" aria-hidden="true">' + ic + '</div>' +
     '<div class="op__main">' +
-      '<div class="op__title">' + title + ' <span class="tag">' + esc(it.type) + '</span></div>' +
+      '<div class="op__title">' + title + '</div>' +
       '<div class="op__meta">' + meta + '</div>' +
+      itemsHtml +
       (actionsHtml ? '<div class="op__actions">' + actionsHtml + '</div>' : '') +
     '</div>' +
     '<div class="op__right">' +
@@ -1722,13 +1898,14 @@ function renderRecent(){
 }
 
 /* ---------- rendering: orders ---------- */
-function orderSale(o){
-  if(!o || o.status !== 'zrealizowane') return null;
-  var s = null;
-  if(o.saleId) s = db.sales.find(function(x){ return x.id === o.saleId; });
-  if(!s) s = db.sales.find(function(x){ return x.orderId === o.id; });
-  return s || null;
+function orderSales(o){
+  if(!o || o.status !== 'zrealizowane') return [];
+  var ids = [];
+  if(Array.isArray(o.saleIds)) ids = ids.concat(o.saleIds);
+  if(o.saleId) ids.push(o.saleId);
+  return db.sales.filter(function(x){ return x.orderId === o.id || ids.indexOf(x.id) !== -1; });
 }
+function orderSale(o){ return orderSales(o)[0] || null; }
 function renderOrders(){
   var active = db.orders.filter(function(o){ return o.status === 'oczekuje'; });
   var done = db.orders.filter(function(o){ return o.status === 'zrealizowane'; });
@@ -1764,7 +1941,7 @@ function renderOrders(){
 }
 function orderCardHTML(o){
   var isActive = o.status === 'oczekuje';
-  var sale = orderSale(o);
+  var sales = orderSales(o);
   var phoneClean = String(o.phone||'').replace(/[^\d+]/g,'');
   var phoneHtml = o.phone ? '<a class="olink" href="tel:' + esc(phoneClean) + '">' + esc(o.phone) + '</a>' : '';
   var overdue = isActive && o.pickupDate && o.pickupDate < todayISO();
@@ -1772,11 +1949,19 @@ function orderCardHTML(o){
   meta.push('<span>Odbiór: <strong>' + fmtDateLong(o.pickupDate) + '</strong>' + (overdue ? ' <span class="tag tag--warn">termin minął</span>' : '') + '</span>');
   if(phoneHtml) meta.push('<span>Tel.: ' + phoneHtml + '</span>');
   if(o.note) meta.push('<span>Uwagi: ' + esc(o.note) + '</span>');
+  var its = itemsOf(o);
+  var totalQty = itemsQty(its);
+  var itemsHtml = '<div class="order__items">' + its.map(function(it){
+    var hasPrice = it.price !== null && it.price !== undefined && isFinite(it.price);
+    return '<div class="order__item"><b>' + fmtInt(it.qty) + ' szt.</b> ' + esc(it.type) +
+      (hasPrice ? ' <span class="p">' + fmtNum(it.price) + ' zł/szt. = ' + fmtMoney(it.qty * it.price) + '</span>' : '') + '</div>';
+  }).join('') + '</div>';
+  if(itemsHavePrice(its) && its.length > 1){
+    itemsHtml += '<div class="order__total">Razem: ' + fmtInt(totalQty) + ' szt. · ' + fmtMoney(itemsTotal(its)) + '</div>';
+  }
   var saleMeta = '';
-  if(!isActive && sale){
-    var st = saleTotal(sale);
-    saleMeta = '<div class="order__meta"><span>Zrealizowano: ' + fmtDate(o.realizedDate || sale.date) +
-      (st !== null ? ' | ' + fmtNum(sale.unitPrice) + ' zł/szt. = ' + fmtMoney(st) : '') + '</span></div>';
+  if(!isActive && sales.length){
+    saleMeta = '<div class="order__meta"><span>Zrealizowano: ' + fmtDate(o.realizedDate || sales[0].date) + '</span></div>';
   }
   var actions = isActive
     ? '<button type="button" class="btn btn--primary btn--sm" data-action="realize-order" data-id="' + esc(o.id) + '">Zrealizuj sprzedaż</button>' +
@@ -1784,8 +1969,7 @@ function orderCardHTML(o){
     : '<button type="button" class="btn btn--outline btn--sm" data-action="revert-order" data-id="' + esc(o.id) + '">Cofnij realizację</button>';
   return '<article class="order' + (isActive ? '' : ' order--done') + '">' +
     '<div class="order__top">' +
-      '<div><div class="order__client">' + esc(o.client) + '</div>' +
-        '<div class="order__meta"><span><strong>' + fmtInt(o.qty) + ' szt.</strong> ' + esc(o.type) + '</span></div></div>' +
+      '<div><div class="order__client">' + esc(o.client) + '</div>' + itemsHtml + '</div>' +
       '<span class="status ' + (isActive ? 'status--low' : 'status--ok') + '">' + (isActive ? 'Oczekuje' : 'Zrealizowane') + '</span>' +
     '</div>' +
     '<div class="order__meta">' + meta.join('') + '</div>' +
@@ -1800,7 +1984,7 @@ function renderHistory(){
   var from = $('#histFrom').value;
   var to = $('#histTo').value;
   var items = buildHistoryItems();
-  if(fType) items = items.filter(function(i){ return i.type === fType; });
+  if(fType) items = items.filter(function(i){ return (i.types && i.types.indexOf(fType) !== -1) || i.type === fType; });
   if(from) items = items.filter(function(i){ return i.date >= from; });
   if(to) items = items.filter(function(i){ return i.date <= to; });
   items.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) || ((b.createdAt||0) - (a.createdAt||0)); });
@@ -1814,21 +1998,21 @@ function buildDayReport(day){
   var losses = db.losses.filter(function(l){ return l.date === day; });
   var types = [];
   function addType(t){ if(t && types.indexOf(t) === -1) types.push(t); }
-  dels.forEach(function(x){ addType(x.type); });
+  dels.forEach(function(x){ itemsOf(x).forEach(function(it){ addType(it.type); }); });
   sales.forEach(function(x){ addType(x.type); });
   losses.forEach(function(x){ addType(x.type); });
   types.sort(function(a,b){ return typeIndex(a) - typeIndex(b) || String(a).localeCompare(String(b),'pl'); });
 
   function stateUpTo(type, upto){
     var d = 0, s = 0, l = 0;
-    db.deliveries.forEach(function(x){ if(x.type === type && x.date <= upto) d += x.qty; });
+    db.deliveries.forEach(function(x){ if(x.date <= upto) itemsOf(x).forEach(function(it){ if(it.type === type) d += it.qty; }); });
     db.sales.forEach(function(x){ if(x.type === type && x.date <= upto) s += x.qty; });
     db.losses.forEach(function(x){ if(x.type === type && x.date <= upto) l += x.qty; });
     return d - s - l;
   }
   var rows = types.map(function(type){
     var del = 0, sold = 0, value = 0, loss = 0;
-    dels.forEach(function(x){ if(x.type === type) del += x.qty; });
+    dels.forEach(function(x){ itemsOf(x).forEach(function(it){ if(it.type === type) del += it.qty; }); });
     sales.forEach(function(x){ if(x.type === type){ sold += x.qty; var st = saleTotal(x); if(st !== null) value += st; } });
     losses.forEach(function(x){ if(x.type === type) loss += x.qty; });
     return {type: type, del: del, sold: sold, value: value, loss: loss, state: stateUpTo(type, day)};
@@ -1836,7 +2020,7 @@ function buildDayReport(day){
   var totals = {del: 0, sold: 0, value: 0, loss: 0};
   rows.forEach(function(r){ totals.del += r.del; totals.sold += r.sold; totals.value += r.value; totals.loss += r.loss; });
   var stateDay = 0;
-  db.deliveries.forEach(function(x){ if(x.date <= day) stateDay += x.qty; });
+  db.deliveries.forEach(function(x){ if(x.date <= day) stateDay += itemsQty(itemsOf(x)); });
   db.sales.forEach(function(x){ if(x.date <= day) stateDay -= x.qty; });
   db.losses.forEach(function(x){ if(x.date <= day) stateDay -= x.qty; });
   var stats = computeAll();
@@ -1880,7 +2064,7 @@ function renderReportDay(){
   var note = 'Stan po dniu = przyjęto - sprzedano - upadki do tego dnia. Stan towaru (bez rezerwacji) na teraz: ' + fmtInt(S.delivered - S.sold - S.loss) + ' szt.; zarezerwowane: ' + fmtInt(S.reserved) + ' szt.; dostępne: ' + fmtInt(S.available) + ' szt.';
   if(R.dayOrders.length){
     note += ' Odbiór tego dnia: ' + R.dayOrders.map(function(o){
-      return esc(o.client) + ' - ' + fmtInt(o.qty) + ' szt. ' + esc(o.type) + ' (' + (o.status === 'oczekuje' ? 'oczekuje' : 'zrealizowane') + ')';
+      return esc(o.client) + ' - ' + itemsShort(itemsOf(o)) + ' (' + (o.status === 'oczekuje' ? 'oczekuje' : 'zrealizowane') + ')';
     }).join('; ') + '.';
   }
   $('#reportNote').textContent = note;
@@ -1893,7 +2077,7 @@ function updateHistOptionsAndRender(){
 /* ---------- available hints ---------- */
 function updateAvailHints(){
   var stats = computeAll();
-  [['saleType','saleAvail'],['lossType','lossAvail'],['orderType','orderAvail']].forEach(function(pair){
+  [['saleType','saleAvail'],['lossType','lossAvail']].forEach(function(pair){
     var sel = document.getElementById(pair[0]);
     var el = document.getElementById(pair[1]);
     if(!sel || !el) return;
@@ -1902,7 +2086,27 @@ function updateAvailHints(){
     el.innerHTML = 'Dostępne: <strong>' + fmtInt(avail) + ' szt.</strong>';
     el.classList.toggle('is-low', avail <= 0);
   });
+  updateOrderAvailHint();
   updateSaleTotal();
+}
+function updateOrderAvailHint(){
+  var el = $('#orderAvail');
+  var wrap = $('#orderItems');
+  if(!db || !el || !wrap) return;
+  var stats = computeAll();
+  var seen = {}, parts = [], low = false;
+  $$('.ditem__type', wrap).forEach(function(sel){
+    var type = sel.value;
+    if(!type || type === '__add__' || seen[type]) return;
+    seen[type] = true;
+    var t = stats.types.get(type);
+    var avail = t ? t.available : 0;
+    if(avail <= 0) low = true;
+    parts.push(esc(type) + ' <strong>' + fmtInt(avail) + ' szt.</strong>');
+  });
+  if(!parts.length){ el.innerHTML = ''; el.classList.remove('is-low'); return; }
+  el.innerHTML = 'Dostępne teraz: ' + parts.join(' · ');
+  el.classList.toggle('is-low', low);
 }
 function updateSaleTotal(){
   var el = $('#saleTotal');
@@ -1947,26 +2151,134 @@ function readPrice(input){
   return {ok:true, value:n};
 }
 
+/* ---------- dynamic item rows (delivery / order) ---------- */
+function addItemRow(container, item){
+  item = item || {};
+  var isOrder = container && container.id === 'orderItems';
+  var priceLabel = isOrder ? 'Cena za szt. (zł)' : 'Cena netto (zł/szt.)';
+  var row = document.createElement('div');
+  row.className = 'ditem';
+  row.innerHTML = '<select class="ditem__type" data-typesel aria-label="Typ drobiu"></select>' +
+    '<input class="input ditem__qty" type="number" inputmode="numeric" min="1" step="1" placeholder="Ilość (szt.)" aria-label="Ilość (szt.)">' +
+    '<input class="input ditem__price" type="text" inputmode="decimal" autocomplete="off" placeholder="' + priceLabel + '" aria-label="' + priceLabel + '">' +
+    '<button type="button" class="iconbtn iconbtn--del ditem__del" data-itemdel aria-label="Usuń pozycję" title="Usuń pozycję"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12.5a2 2 0 0 0 2 1.5h6a2 2 0 0 0 2-1.5L18 7"/><path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg></button>';
+  var sel = $('.ditem__type', row);
+  var qty = $('.ditem__qty', row);
+  var price = $('.ditem__price', row);
+  sel.innerHTML = typeOptionsHTML(true);
+  if(item.type && db.types.indexOf(item.type) !== -1){
+    sel.value = item.type;
+  } else if(item.type){
+    var opt = document.createElement('option');
+    opt.value = '__unknown__';
+    opt.textContent = 'Nieznany typ: ' + item.type;
+    sel.insertBefore(opt, sel.firstChild);
+    sel.value = '__unknown__';
+    row.classList.add('ditem--bad');
+    row.dataset.unknownName = item.type;
+  }
+  sel.dataset.prev = sel.value;
+  if(item.qty) qty.value = item.qty;
+  if(item.price !== null && item.price !== undefined && item.price !== '') price.value = item.price;
+  sel.addEventListener('change', function(){
+    row.classList.remove('ditem--bad');
+    sel.classList.remove('is-invalid');
+    if(sel.value === '__add__'){ openTypeDialog(sel); return; }
+    sel.dataset.prev = sel.value;
+    updateOrderAvailHint();
+  });
+  $('.ditem__del', row).addEventListener('click', function(){
+    var parent = row.parentNode;
+    if($$('.ditem', parent).length <= 1){
+      sel.innerHTML = typeOptionsHTML(true);
+      sel.value = ''; sel.dataset.prev = '';
+      qty.value = ''; price.value = '';
+      row.classList.remove('ditem--bad');
+      delete row.dataset.unknownName;
+      updateOrderAvailHint();
+    } else {
+      parent.removeChild(row);
+      updateOrderAvailHint();
+    }
+  });
+  qty.addEventListener('input', updateOrderAvailHint);
+  container.appendChild(row);
+  return row;
+}
+function resetItemRows(container){
+  if(!container) return;
+  container.innerHTML = '';
+  addItemRow(container, null);
+  updateOrderAvailHint();
+}
+function readItemsFrom(container){
+  var rows = $$('.ditem', container);
+  var items = [], err = '';
+  rows.forEach(function(row, i){
+    var sel = $('.ditem__type', row);
+    var qtyInput = $('.ditem__qty', row);
+    var priceInput = $('.ditem__price', row);
+    row.classList.remove('ditem--bad');
+    if(sel) sel.classList.remove('is-invalid');
+    if(qtyInput) qtyInput.classList.remove('is-invalid');
+    if(priceInput) priceInput.classList.remove('is-invalid');
+    var type = sel ? sel.value : '';
+    var qtyRaw = qtyInput ? qtyInput.value.trim() : '';
+    var priceRaw = priceInput ? priceInput.value.trim() : '';
+    var unknown = !type || type === '__add__' || type === '__unknown__';
+    var emptyRow = unknown && !row.dataset.unknownName && !qtyRaw && !priceRaw;
+    if(emptyRow) return;
+    if(unknown || db.types.indexOf(type) === -1){
+      var nm = row.dataset.unknownName ? ' („' + row.dataset.unknownName + '”)' : '';
+      err = err || ('Wybierz typ drobiu w pozycji ' + (i+1) + nm + '.');
+      if(sel) sel.classList.add('is-invalid');
+      row.classList.add('ditem--bad');
+      return;
+    }
+    var qty = /^\d+$/.test(qtyRaw) ? parseInt(qtyRaw, 10) : null;
+    if(qty === null || qty <= 0){
+      err = err || ('Podaj ilość sztuk (całkowitą, większą od 0) w pozycji ' + (i+1) + '.');
+      if(qtyInput) qtyInput.classList.add('is-invalid');
+      return;
+    }
+    var price = null;
+    if(priceRaw !== ''){
+      price = Number(priceRaw.replace(',', '.'));
+      if(!isFinite(price) || price < 0){
+        err = err || ('Cena w pozycji ' + (i+1) + ' musi być liczbą większą lub równą 0.');
+        if(priceInput) priceInput.classList.add('is-invalid');
+        return;
+      }
+    }
+    items.push({type: type, qty: qty, price: price});
+  });
+  if(!items.length && !err) err = 'Dodaj co najmniej jedną pozycję (typ drobiu i ilość).';
+  return {items: items, err: err};
+}
+
 /* ---------- actions: add ---------- */
 function addDelivery(e){
   e.preventDefault();
   var date = $('#deliveryDate').value;
-  var type = $('#deliveryType').value;
-  var qty = readQty($('#deliveryQty'));
   var supplier = $('#deliverySupplier').value.trim();
   var note = $('#deliveryNote').value.trim();
   if(!isISODate(date)){ setErr('deliveryErr', 'Podaj datę dostawy.', $('#deliveryDate')); return; }
-  if(!type || type === '__add__' || db.types.indexOf(type) === -1){ setErr('deliveryErr', 'Wybierz typ drobiu.', $('#deliveryType')); return; }
-  if(qty === null){ setErr('deliveryErr', 'Podaj liczbę sztuk (całkowitą, większą od 0).', $('#deliveryQty')); return; }
+  var res = readItemsFrom($('#deliveryItems'));
+  if(res.err){ setErr('deliveryErr', res.err); return; }
   setErr('deliveryErr', '');
-  db.deliveries.push({id:uid(), date:date, type:type, qty:qty, supplier:supplier, note:note, createdAt:Date.now()});
+  var items = res.items;
+  db.deliveries.push({id:uid(), date:date, supplier:supplier, note:note, items:items, createdAt:Date.now()});
   save();
   renderAll();
-  $('#deliveryQty').value = '';
+  resetItemRows($('#deliveryItems'));
   $('#deliverySupplier').value = '';
   $('#deliveryNote').value = '';
-  toast('Dodano dostawę: ' + fmtInt(qty) + ' szt. - ' + type);
-  $('#deliveryQty').focus();
+  var sn = $('#scanNote'); if(sn){ sn.hidden = true; sn.textContent = ''; sn.classList.remove('is-warn'); }
+  var sb = $('#scanBusy'); if(sb){ sb.hidden = true; sb.textContent = ''; }
+  var q = itemsQty(items);
+  toast('Dodano dostawę: ' + fmtInt(q) + ' szt.' + (items.length > 1 ? ' · ' + plCount(items.length, 'pozycja', 'pozycje', 'pozycji') : ' - ' + items[0].type));
+  var firstSel = $('#deliveryItems .ditem__type');
+  if(firstSel){ try{ firstSel.focus(); }catch(e){} }
 }
 function addSale(e){
   e.preventDefault();
@@ -2026,29 +2338,38 @@ function addOrder(e){
   e.preventDefault();
   var client = $('#orderClient').value.trim();
   var phone = $('#orderPhone').value.trim();
-  var type = $('#orderType').value;
-  var qty = readQty($('#orderQty'));
   var pickup = $('#orderPickup').value;
   var note = $('#orderNote').value.trim();
   if(!client){ setErr('orderErr', 'Podaj imię lub nazwę klienta.', $('#orderClient')); return; }
   if(phone && phone.replace(/\D/g,'').length < 9){ setErr('orderErr', 'Podaj poprawny numer telefonu (co najmniej 9 cyfr).', $('#orderPhone')); return; }
-  if(!type || type === '__add__' || db.types.indexOf(type) === -1){ setErr('orderErr', 'Wybierz typ drobiu.', $('#orderType')); return; }
-  if(qty === null){ setErr('orderErr', 'Podaj liczbę sztuk (całkowitą, większą od 0).', $('#orderQty')); return; }
   if(!isISODate(pickup)){ setErr('orderErr', 'Podaj termin odbioru.', $('#orderPickup')); return; }
-  var avail = availOf(type);
-  if(qty > avail){
-    setErr('orderErr', 'Za mało dostępnych sztuk na rezerwację: dostępne ' + fmtInt(avail) + ' szt. (' + type + ').', $('#orderQty'));
+  var res = readItemsFrom($('#orderItems'));
+  if(res.err){ setErr('orderErr', res.err); return; }
+  var items = res.items;
+  var stats = computeAll();
+  var need = {};
+  items.forEach(function(it){ need[it.type] = (need[it.type] || 0) + it.qty; });
+  var shortType = '', shortAvail = 0, shortNeed = 0;
+  Object.keys(need).forEach(function(type){
+    if(shortType) return;
+    var t = stats.types.get(type);
+    var avail = t ? t.available : 0;
+    if(need[type] > avail){ shortType = type; shortAvail = avail; shortNeed = need[type]; }
+  });
+  if(shortType){
+    setErr('orderErr', 'Za mało dostępnych sztuk na rezerwację: ' + shortType + ' - dostępne ' + fmtInt(shortAvail) + ' szt., w zamówieniu ' + fmtInt(shortNeed) + ' szt.');
     return;
   }
   setErr('orderErr', '');
-  db.orders.push({id:uid(), client:client, phone:phone, type:type, qty:qty, pickupDate:pickup, status:'oczekuje', note:note, createdAt:Date.now(), createdDate:todayISO()});
+  db.orders.push({id:uid(), client:client, phone:phone, items:items, pickupDate:pickup, status:'oczekuje', note:note, createdAt:Date.now(), createdDate:todayISO()});
   save();
   renderAll();
   $('#orderClient').value = '';
   $('#orderPhone').value = '';
-  $('#orderQty').value = '';
   $('#orderNote').value = '';
-  toast('Dodano zamówienie: ' + client + ' - ' + fmtInt(qty) + ' szt. ' + type);
+  resetItemRows($('#orderItems'));
+  var q = itemsQty(items);
+  toast('Dodano zamówienie: ' + client + ' - ' + fmtInt(q) + ' szt.' + (items.length > 1 ? ' · ' + plCount(items.length, 'pozycja', 'pozycje', 'pozycji') : ' - ' + items[0].type));
   $('#orderClient').focus();
 }
 
@@ -2057,40 +2378,64 @@ function deleteDelivery(id){
   var d = db.deliveries.find(function(x){ return x.id === id; });
   if(!d) return;
   var stats = computeAll();
-  var t = stats.types.get(d.type);
-  var newAvail = t.delivered - d.qty - t.sold - t.loss - t.reserved;
-  if(newAvail < 0){
-    alertDialog('Nie można usunąć dostawy', 'Po usunięciu tej dostawy zabraknie ' + fmtInt(-newAvail) + ' szt. typu ' + d.type + ' na zapisane sprzedaże, upadki i rezerwacje. Najpierw cofnij powiązane wpisy.');
+  var its = itemsOf(d);
+  var need = {};
+  its.forEach(function(it){ need[it.type] = (need[it.type] || 0) + it.qty; });
+  var shortType = '', shortBy = 0;
+  Object.keys(need).forEach(function(type){
+    if(shortType) return;
+    var t = stats.types.get(type);
+    if(!t) return;
+    var after = t.delivered - need[type] - t.sold - t.loss - t.reserved;
+    if(after < 0){ shortType = type; shortBy = -after; }
+  });
+  if(shortType){
+    alertDialog('Nie można usunąć dostawy', 'Po usunięciu tej dostawy zabraknie ' + fmtInt(shortBy) + ' szt. typu ' + shortType + ' na zapisane sprzedaże, upadki i rezerwacje. Najpierw cofnij powiązane wpisy.');
     return;
   }
+  var total = itemsQty(its);
   confirmDialog({
-    title: 'Usunąć dostawę?',
-    text: fmtDate(d.date) + ' - ' + d.type + ' - ' + fmtInt(d.qty) + ' szt. Stan i partie FIFO zostaną przeliczone.',
-    confirmLabel: 'Usuń dostawę'
+    title: d.opening ? 'Usunąć stan początkowy?' : 'Usunąć dostawę?',
+    text: fmtDate(d.date) + ' - ' + itemsShort(its) + ' (razem ' + fmtInt(total) + ' szt.). Stan i partie FIFO zostaną przeliczone.',
+    confirmLabel: d.opening ? 'Usuń stan początkowy' : 'Usuń dostawę'
   }).then(function(ok){
     if(!ok) return;
     db.deliveries = db.deliveries.filter(function(x){ return x.id !== id; });
     save(); renderAll();
-    toast('Usunięto dostawę: ' + fmtInt(d.qty) + ' szt. - ' + d.type);
+    toast('Usunięto dostawę: ' + fmtInt(total) + ' szt.');
   });
 }
 function deleteSale(id){
   var s = db.sales.find(function(x){ return x.id === id; });
   if(!s) return;
   var order = s.orderId ? db.orders.find(function(o){ return o.id === s.orderId; }) : null;
-  var title = order ? 'Cofnąć realizację zamówienia?' : 'Usunąć sprzedaż?';
-  var text = order
-    ? 'Sprzedaż ' + fmtInt(s.qty) + ' szt. (' + (s.client || 'zamówienie') + ') zostanie usunięta, a zamówienie wróci do listy oczekujących. Rezerwacja ' + fmtInt(order.qty) + ' szt. znów zablokuje stan.'
-    : fmtDate(s.date) + ' - ' + s.type + ' - ' + fmtInt(s.qty) + ' szt.' + (s.client ? ' - ' + s.client : '') + '. Stan wzrośnie o ' + fmtInt(s.qty) + ' szt.';
-  confirmDialog({title: title, text: text, confirmLabel: order ? 'Cofnij realizację' : 'Usuń sprzedaż'}).then(function(ok){
+  if(order){
+    var related = orderSales(order);
+    var ids = related.map(function(x){ return x.id; });
+    var orderQty = itemsQty(itemsOf(order));
+    confirmDialog({
+      title: 'Cofnąć realizację zamówienia?',
+      text: 'Sprzedaż z tego zamówienia zostanie usunięta' + (related.length > 1 ? ' (wszystkie ' + related.length + ' pozycje)' : '') + ', a zamówienie wróci do listy oczekujących. Rezerwacja ' + fmtInt(orderQty) + ' szt. znów zablokuje stan.',
+      confirmLabel: 'Cofnij realizację'
+    }).then(function(ok){
+      if(!ok) return;
+      db.sales = db.sales.filter(function(x){ return !(x.orderId === order.id || ids.indexOf(x.id) !== -1); });
+      order.status = 'oczekuje';
+      delete order.saleId; delete order.saleIds; delete order.realizedAt; delete order.realizedDate;
+      save(); renderAll();
+      toast('Cofnięto realizację - zamówienie wróciło do oczekujących.');
+    });
+    return;
+  }
+  confirmDialog({
+    title: 'Usunąć sprzedaż?',
+    text: fmtDate(s.date) + ' - ' + s.type + ' - ' + fmtInt(s.qty) + ' szt.' + (s.client ? ' - ' + s.client : '') + '. Stan wzrośnie o ' + fmtInt(s.qty) + ' szt.',
+    confirmLabel: 'Usuń sprzedaż'
+  }).then(function(ok){
     if(!ok) return;
     db.sales = db.sales.filter(function(x){ return x.id !== id; });
-    if(order){
-      order.status = 'oczekuje';
-      delete order.saleId; delete order.realizedAt; delete order.realizedDate;
-    }
     save(); renderAll();
-    toast(order ? 'Cofnięto realizację - zamówienie wróciło do oczekujących.' : 'Usunięto sprzedaż: ' + fmtInt(s.qty) + ' szt. - ' + s.type);
+    toast('Usunięto sprzedaż: ' + fmtInt(s.qty) + ' szt. - ' + s.type);
   });
 }
 function deleteLoss(id){
@@ -2113,7 +2458,7 @@ function deleteOrder(id){
   if(o.status !== 'oczekuje'){ revertOrder(id); return; }
   confirmDialog({
     title: 'Usunąć zamówienie?',
-    text: 'Zamówienie ' + o.client + ' (' + fmtInt(o.qty) + ' szt. ' + o.type + ') zostanie usunięte, a rezerwacja zwolniona ze stanu.',
+    text: 'Zamówienie ' + o.client + ' (' + itemsShort(itemsOf(o)) + ') zostanie usunięte, a rezerwacja zwolniona ze stanu.',
     confirmLabel: 'Usuń zamówienie'
   }).then(function(ok){
     if(!ok) return;
@@ -2125,16 +2470,16 @@ function deleteOrder(id){
 function revertOrder(id){
   var o = db.orders.find(function(x){ return x.id === id; });
   if(!o) return;
-  var sale = orderSale(o);
-  if(sale){ deleteSale(sale.id); return; }
+  var related = orderSales(o);
+  if(related.length){ deleteSale(related[0].id); return; }
   confirmDialog({
     title: 'Cofnąć realizację zamówienia?',
-    text: 'Zamówienie ' + o.client + ' (' + fmtInt(o.qty) + ' szt. ' + o.type + ') wróci do listy oczekujących i znów zablokuje stan.',
+    text: 'Zamówienie ' + o.client + ' (' + itemsShort(itemsOf(o)) + ') wróci do listy oczekujących i znów zablokuje stan.',
     confirmLabel: 'Cofnij realizację'
   }).then(function(ok){
     if(!ok) return;
     o.status = 'oczekuje';
-    delete o.saleId; delete o.realizedAt; delete o.realizedDate;
+    delete o.saleId; delete o.saleIds; delete o.realizedAt; delete o.realizedDate;
     save(); renderAll();
     toast('Cofnięto realizację - zamówienie wróciło do oczekujących.');
   });
@@ -2142,9 +2487,15 @@ function revertOrder(id){
 function openRealizeDialog(orderId){
   var o = db.orders.find(function(x){ return x.id === orderId; });
   if(!o || o.status !== 'oczekuje') return;
-  var html = '<p><strong>' + esc(o.client) + '</strong> - ' + esc(o.type) + ' - <strong>' + fmtInt(o.qty) + ' szt.</strong><br>Termin odbioru: ' + fmtDateLong(o.pickupDate) + '</p>' +
+  var its = itemsOf(o);
+  var itemsHtml = its.map(function(it, i){
+    var hasPrice = it.price !== null && it.price !== undefined && isFinite(it.price);
+    return '<div class="rz-item"><div><strong>' + esc(it.type) + '</strong> - ' + fmtInt(it.qty) + ' szt.</div>' +
+      '<input class="input" type="number" inputmode="decimal" min="0" step="0.01" id="rzPrice_' + i + '" placeholder="Cena za szt. (zł, opcjonalnie)" aria-label="Cena za szt. dla ' + esc(it.type) + '" value="' + (hasPrice ? esc(it.price) : '') + '"></div>';
+  }).join('');
+  var html = '<p><strong>' + esc(o.client) + '</strong> - ' + fmtInt(itemsQty(its)) + ' szt.<br>Termin odbioru: ' + fmtDateLong(o.pickupDate) + '</p>' +
+    '<div class="rz-items">' + itemsHtml + '</div>' +
     '<div class="field"><label for="rzDate">Data sprzedaży</label><input class="input" type="date" id="rzDate" value="' + todayISO() + '"></div>' +
-    '<div class="field"><label for="rzPrice">Cena za szt. (zł, opcjonalnie)</label><input class="input" type="number" id="rzPrice" inputmode="decimal" min="0" step="0.01" placeholder="np. 35"></div>' +
     '<div class="field"><label for="rzNote">Uwagi (opcjonalnie)</label><input class="input" type="text" id="rzNote" maxlength="140" value="' + esc(o.note || '') + '"></div>' +
     '<p class="hint" id="rzErr" style="display:none;color:var(--red);margin-top:8px"></p>';
   showDialog({
@@ -2154,22 +2505,31 @@ function openRealizeDialog(orderId){
       {label:'Anuluj', cls:'btn--outline'},
       {label:'Zrealizuj i zapisz sprzedaż', cls:'btn--primary', keepOpen:true, onClick: function(){
         var date = $('#rzDate', $('#dlg')).value;
-        var priceRaw = $('#rzPrice', $('#dlg')).value.trim();
         var note = $('#rzNote', $('#dlg')).value.trim();
         if(!isISODate(date)){ showDialogError('#rzErr', 'Podaj datę sprzedaży.', '#rzDate'); return; }
-        var unitPrice = null;
-        if(priceRaw !== ''){
-          unitPrice = Number(priceRaw.replace(',', '.'));
-          if(!isFinite(unitPrice) || unitPrice < 0){ showDialogError('#rzErr', 'Podaj poprawną cenę (liczba większa lub równa 0).', '#rzPrice'); return; }
+        var prices = [];
+        for(var i = 0; i < its.length; i++){
+          var inp = document.getElementById('rzPrice_' + i);
+          var raw = inp ? inp.value.trim() : '';
+          var p = null;
+          if(raw !== ''){
+            p = Number(raw.replace(',', '.'));
+            if(!isFinite(p) || p < 0){ showDialogError('#rzErr', 'Podaj poprawną cenę (liczba większa lub równa 0) dla: ' + its[i].type + '.', '#rzPrice_' + i); return; }
+          }
+          prices.push(p);
         }
-        var sale = {id:uid(), date:date, type:o.type, qty:o.qty, client:o.client, channel:'Zamówienie', unitPrice:unitPrice, note: note || o.note || '', orderId:o.id, createdAt:Date.now()};
-        db.sales.push(sale);
+        var ids = [];
+        its.forEach(function(it, i){
+          var sale = {id:uid(), date:date, type:it.type, qty:it.qty, client:o.client, channel:'Zamówienie', unitPrice:prices[i], note: note || o.note || '', orderId:o.id, createdAt:Date.now() + i};
+          db.sales.push(sale); ids.push(sale.id);
+        });
         o.status = 'zrealizowane';
-        o.saleId = sale.id;
+        o.saleId = ids[0];
+        o.saleIds = ids;
         o.realizedAt = Date.now();
         o.realizedDate = date;
         save(); renderAll();
-        toast('Zrealizowano zamówienie: ' + fmtInt(o.qty) + ' szt. - ' + o.type);
+        toast('Zrealizowano zamówienie: ' + fmtInt(itemsQty(its)) + ' szt.');
         return 'close';
       }}
     ]
@@ -2186,6 +2546,9 @@ function openDataDialog(){
       '<p>Konto: <strong>' + esc((session && session.email) || '') + '</strong><br>' + esc(st) + '</p>' +
       '<p>Wpisów w bazie: <strong>' + fmtInt(count) + '</strong>.</p>',
     actions: [
+      {label:'Kopia danych (JSON)', cls:'btn--outline', onClick: exportBackupJSON},
+      {label:'Wczytaj kopię (JSON)', cls:'btn--outline', onClick: pickBackupFile},
+      {label:'Klucz AI do skanu', cls:'btn--outline', onClick: openAIDialog},
       {label:'Wyczyść wszystkie dane', cls:'btn--danger', onClick: clearAllData},
       {label:'Wyloguj', cls:'btn--outline', onClick: doLogout},
       {label:'Zamknij', cls:'btn--outline'}
@@ -2203,6 +2566,8 @@ function clearAllData(){
     ordersFilter = 'active';
     save();
     rebuildTypeSelects();
+    resetItemRows($('#deliveryItems'));
+    resetItemRows($('#orderItems'));
     renderAll();
     toast('Dane wyczyszczone.');
   });
@@ -2220,9 +2585,8 @@ function csvNum(v){
   if(!isFinite(n)) return '';
   return Number.isInteger(n) ? String(n).replace('.', ',') : n.toFixed(2).replace('.', ',');
 }
-function downloadCSV(name, rows){
-  var text = '\uFEFF' + rows.map(function(r){ return r.map(csvCell).join(';'); }).join('\r\n');
-  var blob = new Blob([text], {type:'text/csv;charset=utf-8'});
+function downloadText(name, text, type){
+  var blob = new Blob([text], {type: type || 'text/plain;charset=utf-8'});
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
   a.href = url;
@@ -2231,6 +2595,10 @@ function downloadCSV(name, rows){
   a.click();
   document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+}
+function downloadCSV(name, rows){
+  var text = '\uFEFF' + rows.map(function(r){ return r.map(csvCell).join(';'); }).join('\r\n');
+  downloadText(name, text, 'text/csv;charset=utf-8');
 }
 function exportDayCSV(){
   var day = $('#reportDate').value || todayISO();
@@ -2255,7 +2623,11 @@ function exportHistoryCSV(){
       if(it.opening) u.push('wpisane ręcznie');
       else if(it.supplier) u.push('Dostawca: ' + it.supplier);
       if(it.note) u.push(it.note);
-      rows.push([it.date, it.type, it.opening ? 'Stan początkowy' : 'Dostawa', it.qty, '', '', '', '', '', u.join(' | ')]);
+      var its = it.items && it.items.length ? it.items : [{type:it.type, qty:it.qty, price:null}];
+      its.forEach(function(sub){
+        var hasPrice = sub.price !== null && sub.price !== undefined && isFinite(sub.price);
+        rows.push([it.date, sub.type, it.opening ? 'Stan początkowy' : 'Dostawa', sub.qty, '', '', hasPrice ? csvNum(sub.price) : '', hasPrice ? csvNum(sub.qty * sub.price) : '', '', u.join(' | ')]);
+      });
     } else if(it.kind === 'sale'){
       var st = saleTotal(it);
       rows.push([it.date, it.type, 'Sprzedaż', it.qty, it.client, it.channel, csvNum(it.unitPrice), csvNum(st), it.orderId ? 'Z zamówienia' : '', it.note]);
@@ -2265,16 +2637,559 @@ function exportHistoryCSV(){
       var uo = [];
       if(it.phone) uo.push('Tel.: ' + it.phone);
       if(it.note) uo.push(it.note);
-      rows.push([it.date, it.type, 'Zamówienie (rezerwacja)', it.qty, it.client, 'Zamówienie', '', '', 'Oczekuje; odbiór: ' + (it.pickupDate || ''), uo.join(' | ')]);
+      var oits = it.items && it.items.length ? it.items : [{type:it.type, qty:it.qty, price:null}];
+      oits.forEach(function(sub){
+        var hasPrice = sub.price !== null && sub.price !== undefined && isFinite(sub.price);
+        rows.push([it.date, sub.type, 'Zamówienie (rezerwacja)', sub.qty, it.client, 'Zamówienie', hasPrice ? csvNum(sub.price) : '', hasPrice ? csvNum(sub.qty * sub.price) : '', 'Oczekuje; odbiór: ' + (it.pickupDate || ''), uo.join(' | ')]);
+      });
     }
   });
   downloadCSV('DOMEL-historia-' + todayISO() + '.csv', rows);
   toast('Pobrano plik CSV z całą historią.');
 }
 
+/* ---------- skan faktury (AI) ---------- */
+var AI_KEY = 'domel_ai_v1';
+var AI_DEFAULT_MODEL = 'gemini-2.5-flash';
+var scanBusy = false;
+
+function readAI(){
+  try{
+    var j = JSON.parse(localStorage.getItem(AI_KEY) || '{}');
+    return {key: String(j.key || ''), model: String(j.model || AI_DEFAULT_MODEL)};
+  }catch(e){ return {key:'', model:AI_DEFAULT_MODEL}; }
+}
+function saveAI(ai){
+  try{ localStorage.setItem(AI_KEY, JSON.stringify({key: ai.key || '', model: ai.model || AI_DEFAULT_MODEL})); }catch(e){}
+}
+function openAIDialog(){
+  var ai = readAI();
+  showDialog({
+    title: 'Skan faktury - klucz AI',
+    html: '<p>Skan faktury odczytuje dane modelem <strong>Gemini</strong> (Google AI Studio). Klucz zostaje tylko na tym urządzeniu (w tej przeglądarce) - nie zapisuje się w chmurze ani w pliku aplikacji.</p>' +
+      '<p><strong>Jak zdobyć klucz:</strong> wejdź na <strong>aistudio.google.com/app/apikey</strong>, zaloguj się kontem Google, kliknij „Create API key”, skopiuj klucz i wklej go poniżej.</p>' +
+      '<div class="field"><label for="aiKey">Klucz API (Gemini)</label><input class="input" type="password" id="aiKey" autocomplete="off" placeholder="AIza..." value="' + esc(ai.key) + '"></div>' +
+      '<div class="field"><label for="aiModel">Model</label><input class="input" type="text" id="aiModel" autocomplete="off" value="' + esc(ai.model) + '" placeholder="' + AI_DEFAULT_MODEL + '"></div>' +
+      '<p class="hint" id="aiErr" style="display:none;color:var(--red);margin-top:8px"></p>',
+    actions: [
+      {label:'Anuluj', cls:'btn--outline'},
+      {label:'Zapisz klucz', cls:'btn--primary', keepOpen:true, onClick: function(){
+        var key = $('#aiKey', $('#dlg')).value.trim();
+        var model = $('#aiModel', $('#dlg')).value.trim() || AI_DEFAULT_MODEL;
+        if(!key){ saveAI({key:'', model:model}); toast('Usunięto klucz AI z tego urządzenia.'); return 'close'; }
+        saveAI({key:key, model:model});
+        toast('Zapisano klucz AI na tym urządzeniu.');
+        return 'close';
+      }}
+    ]
+  });
+}
+function openAIInfoDialog(){
+  showDialog({
+    title: 'Skan faktury - potrzebny klucz AI',
+    html: '<p>Skan faktury odczytuje dane modelem AI (Gemini). Wpisz raz swój klucz API w ustawieniach - zostanie zapamiętany tylko na tym urządzeniu.</p>' +
+      '<p>Klucz zdobędziesz w Google AI Studio: <strong>aistudio.google.com/app/apikey</strong> → „Create API key” → skopiuj i wklej w ustawieniach.</p>',
+    actions: [
+      {label:'Anuluj', cls:'btn--outline'},
+      {label:'Wpisz klucz', cls:'btn--primary', onClick: openAIDialog}
+    ]
+  });
+}
+function fileToBase64(file){
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var s = String(fr.result || '');
+      var i = s.indexOf(',');
+      var mime = file.type || (/\.pdf$/i.test(file.name) ? 'application/pdf' : 'image/jpeg');
+      resolve({data: i >= 0 ? s.slice(i + 1) : s, mime: mime});
+    };
+    fr.onerror = function(){ reject(new Error('Nie udało się odczytać pliku.')); };
+    fr.readAsDataURL(file);
+  });
+}
+function matchTypeName(raw){
+  var r = normTxt(raw);
+  if(!r) return '';
+  var i;
+  for(i = 0; i < db.types.length; i++){ if(normTxt(db.types[i]) === r) return db.types[i]; }
+  for(i = 0; i < db.types.length; i++){
+    var t = normTxt(db.types[i]);
+    if(t.length >= 4 && (r.indexOf(t) !== -1 || t.indexOf(r) !== -1)) return db.types[i];
+  }
+  var aliases = [
+    [/kura niosk|kury niosk|niosk/, 'Kury nioski'],
+    [/goloszyj/, 'Gołoszyjka'],
+    [/brojler.*zagrod|zagrodow/, 'Brojler zagrodowy'],
+    [/\bross\b/, 'Ross 308'],
+    [/koludz/, 'Gęś kołudzka'],
+    [/landes/, 'Gęś landes'],
+    [/indyk.*bial/, 'Indyk biały'],
+    [/indyk.*bbb|\bbbb\b/, 'Indyk BBB'],
+    [/pekin/, 'Pekin Maximus'],
+    [/albinos/, 'Mulard albinos'],
+    [/mulard/, 'Mularda'],
+    [/staropolsk/, 'Staropolska'],
+    [/dwork/, 'Dworka'],
+    [/biegus/, 'Biegus'],
+    [/pizm/, 'Piżmówka'],
+    [/ruansk/, 'Ruańska'],
+    [/perlicz/, 'Perliczki']
+  ];
+  for(i = 0; i < aliases.length; i++){
+    if(aliases[i][0].test(r) && db.types.indexOf(aliases[i][1]) !== -1) return aliases[i][1];
+  }
+  return '';
+}
+function parseAIJson(text){
+  if(!text) return null;
+  var s = String(text).trim();
+  s = s.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  var a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if(a !== -1 && b > a) s = s.slice(a, b + 1);
+  try{ return JSON.parse(s); }catch(e){ return null; }
+}
+function applyScanResult(data){
+  var date = isISODate(data.date) ? data.date : todayISO();
+  $('#deliveryDate').value = date;
+  var sup = String(data.supplier || '').trim();
+  $('#deliverySupplier').value = sup.slice(0, 80);
+  var inv = String(data.invoiceNumber || '').trim();
+  var note = inv ? ('Faktura nr ' + inv) : String(data.note || '').trim();
+  $('#deliveryNote').value = note.slice(0, 140);
+  var rawItems = Array.isArray(data.items) ? data.items : [];
+  var noItems = rawItems.length === 0;
+  var out = [];
+  rawItems.forEach(function(it){
+    if(!it || typeof it !== 'object') return;
+    var rawName = String(it.name || '').trim();
+    var rawType = String(it.type || '').trim();
+    var matched = matchTypeName(rawType) || matchTypeName(rawName);
+    var qtyNum = Number(String(it.qty == null ? '' : it.qty).replace(',', '.'));
+    var qty = (isFinite(qtyNum) && qtyNum > 0) ? Math.round(qtyNum) : '';
+    var price = cleanPrice(it.price);
+    out.push({type: matched || rawType || rawName, qty: qty, price: price});
+  });
+  var wrap = $('#deliveryItems');
+  wrap.innerHTML = '';
+  if(!out.length) out = [null];
+  out.forEach(function(it){ addItemRow(wrap, it); });
+  updateOrderAvailHint();
+  var unmatched = out.filter(function(it){ return it && db.types.indexOf(it.type) === -1; });
+  var noteEl = $('#scanNote');
+  if(noteEl){
+    var msg = 'Odczytano z faktury' + (sup ? ': ' + sup : '') + (inv ? ' nr ' + inv : '') + ' (' + fmtDate(date) + '). Sprawdź typy, ilości i ceny, potem kliknij „Dodaj dostawę”.';
+    if(noItems){
+      msg = 'Odczytano dane faktury' + (sup ? ': ' + sup : '') + (inv ? ' nr ' + inv : '') + ', ale nie znaleziono pozycji - dopisz je ręcznie w tabelce poniżej.';
+      noteEl.classList.add('is-warn');
+    } else if(unmatched.length){
+      msg += ' Nie rozpoznano typu: ' + unmatched.map(function(it){ return it.type; }).join(', ') + ' - wybierz typ z listy (albo dodaj nowy przez „+ Dodaj własny typ...” w polu wyboru).';
+      noteEl.classList.add('is-warn');
+    } else {
+      noteEl.classList.remove('is-warn');
+    }
+    noteEl.textContent = msg;
+    noteEl.hidden = false;
+  }
+  if(wrap){ try{ wrap.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }
+}
+async function scanInvoice(file){
+  var ai = readAI();
+  if(!ai.key){ openAIInfoDialog(); return; }
+  if(file.size > 15 * 1024 * 1024){
+    setErr('deliveryErr', 'Plik jest za duży (maks. 15 MB). Zrób zdjęcie w mniejszej rozdzielczości albo wgraj PDF.');
+    return;
+  }
+  scanBusy = true;
+  setErr('deliveryErr', '');
+  var btn = $('#scanBtn'); if(btn) btn.disabled = true;
+  var busyEl = $('#scanBusy');
+  if(busyEl){ busyEl.hidden = false; busyEl.textContent = 'Odczytuję fakturę (AI)... to może potrwać kilkanaście sekund.'; }
+  var noteEl = $('#scanNote'); if(noteEl){ noteEl.hidden = true; noteEl.textContent = ''; noteEl.classList.remove('is-warn'); }
+  try{
+    var fileData = await fileToBase64(file);
+    var prompt = 'Odczytaj fakturę ze zdjęcia lub PDF dla hodowli drobiu. Z faktury weź: datę wystawienia faktury (date), nazwę dostawcy (supplier), numer faktury (invoiceNumber) oraz wszystkie pozycje faktury (items). ' +
+      'Dla każdej pozycji podaj: nazwę z faktury (name), typ drobiu z listy poniżej (type), ilość sztuk jako liczbę całkowitą (qty), cenę netto za sztukę w złotych jako liczbę (price, bez waluty; jeśli nie ma ceny - null). ' +
+      'Lista typów drobiu: ' + db.types.join(', ') + '. ' +
+      'Pole type ustaw na typ z listy, który najbardziej pasuje; jeśli żaden nie pasuje, ustaw type na pusty string, a nazwę zostaw w name. ' +
+      'Datę podaj w formacie RRRR-MM-DD. Zwróć wyłącznie JSON w formacie: {"date":"RRRR-MM-DD","supplier":"...","invoiceNumber":"...","items":[{"name":"...","type":"...","qty":0,"price":0}]}.';
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(ai.model) + ':generateContent?key=' + encodeURIComponent(ai.key);
+    var res;
+    try{
+      res = await fetch(url, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          contents: [{parts: [
+            {inline_data: {mime_type: fileData.mime, data: fileData.data}},
+            {text: prompt}
+          ]}],
+          generationConfig: {temperature: 0, responseMimeType: 'application/json'}
+        })
+      });
+    }catch(e){ throw new Error('Brak połączenia z internetem - spróbuj ponownie.'); }
+    var j = {};
+    try{ j = await res.json(); }catch(e){}
+    if(!res.ok){
+      var msg = (j && j.error && j.error.message) ? j.error.message : '';
+      if(res.status === 400 || res.status === 401 || res.status === 403) throw new Error('Nie udało się odczytać faktury - sprawdź klucz AI w ustawieniach (Dane → Klucz AI).' + (msg ? ' (' + msg + ')' : ''));
+      if(res.status === 429) throw new Error('Limit zapytań AI - spróbuj za chwilę.');
+      throw new Error('Nie udało się odczytać faktury (błąd ' + res.status + ')' + (msg ? ': ' + msg : '.'));
+    }
+    var text = '';
+    var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+    parts.forEach(function(p){ if(p && p.text) text += p.text; });
+    var data = parseAIJson(text);
+    if(!data || typeof data !== 'object') throw new Error('Model nie zwrócił danych faktury - spróbuj wyraźniejszego zdjęcia.');
+    applyScanResult(data);
+    if(busyEl){ busyEl.hidden = true; busyEl.textContent = ''; }
+    toast('Odczytano fakturę - sprawdź dane i pozycje przed zapisem.');
+  }catch(err){
+    var m = (err && err.message) ? err.message : 'Nie udało się odczytać faktury.';
+    setErr('deliveryErr', m);
+    toast('Skan faktury: ' + m, true);
+    if(busyEl){ busyEl.hidden = true; busyEl.textContent = ''; }
+  }finally{
+    scanBusy = false;
+    if(btn) btn.disabled = false;
+  }
+}
+
+/* ---------- import plików CSV ---------- */
+var importState = null;
+
+function csvKey(s){ return normTxt(s).replace(/[^a-z0-9]+/g, ' ').trim(); }
+function detectDelimiter(text){
+  var lines = String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/);
+  var line = '';
+  for(var k = 0; k < lines.length; k++){ if(lines[k].trim()){ line = lines[k]; break; } }
+  var semi = 0, comma = 0, q = false;
+  for(var i = 0; i < line.length; i++){
+    var ch = line[i];
+    if(ch === '"') q = !q;
+    else if(!q && ch === ';') semi++;
+    else if(!q && ch === ',') comma++;
+  }
+  return semi >= comma ? ';' : ',';
+}
+function parseCSVText(text){
+  text = String(text||'').replace(/^\uFEFF/,'');
+  var delim = detectDelimiter(text);
+  var rows = [], row = [], cur = '', inQ = false;
+  for(var i = 0; i < text.length; i++){
+    var ch = text[i];
+    if(inQ){
+      if(ch === '"'){ if(text[i+1] === '"'){ cur += '"'; i++; } else { inQ = false; } }
+      else cur += ch;
+    } else {
+      if(ch === '"' && cur === '') inQ = true;
+      else if(ch === delim){ row.push(cur); cur = ''; }
+      else if(ch === '\r'){ /* skip */ }
+      else if(ch === '\n'){ row.push(cur); cur = ''; rows.push(row); row = []; }
+      else cur += ch;
+    }
+  }
+  if(cur !== '' || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(c){ return String(c).trim() !== ''; }); });
+}
+function parseDateCell(raw){
+  var s = String(raw||'').trim();
+  if(isISODate(s)) return s;
+  var m = s.match(/^(\d{1,2})[.\-\/](\d{1,2})[.\-\/](\d{4})$/);
+  if(m){
+    var d = parseInt(m[1], 10), mo = parseInt(m[2], 10), y = parseInt(m[3], 10);
+    var iso = y + '-' + pad2(mo) + '-' + pad2(d);
+    var dt = new Date(y, mo - 1, d, 12, 0, 0);
+    if(dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d) return iso;
+  }
+  return '';
+}
+function parseNumCell(raw){
+  var s = String(raw == null ? '' : raw).replace(/\u00a0/g, ' ').replace(/\s/g, '');
+  if(s === '') return null;
+  s = s.replace(/^(pln|zl|zł)/i, '').replace(/(pln|zl|zł)$/i, '').replace(',', '.');
+  var n = Number(s);
+  return isFinite(n) ? n : NaN;
+}
+function parseQtyCell(raw){
+  var n = parseNumCell(raw);
+  if(n === null || !isFinite(n) || n <= 0 || Math.floor(n) !== n) return null;
+  return n;
+}
+function splitSupplierNote(uwagi){
+  var s = String(uwagi||'').trim();
+  var m = s.match(/^Dostawca:\s*(.*)$/i);
+  if(m){
+    var rest = m[1];
+    var idx = rest.indexOf(' | ');
+    if(idx !== -1) return {supplier: rest.slice(0, idx).trim(), note: rest.slice(idx + 3).trim()};
+    return {supplier: rest.trim(), note: ''};
+  }
+  return {supplier: '', note: s};
+}
+function resolveTypeName(name){
+  var n = normTxt(name);
+  if(!n) return '';
+  for(var i = 0; i < db.types.length; i++){ if(normTxt(db.types[i]) === n) return db.types[i]; }
+  return '';
+}
+function headerIndex(row, aliases){
+  for(var i = 0; i < row.length; i++){
+    var h = csvKey(row[i]);
+    if(!h) continue;
+    for(var j = 0; j < aliases.length; j++){
+      var a = aliases[j];
+      if(h === a || h.indexOf(a) === 0) return i;
+    }
+  }
+  return -1;
+}
+function validateImportRow(row){
+  row.errors = [];
+  row.unknown = false;
+  if(!row.date) row.errors.push('Zła data (użyj RRRR-MM-DD albo DD.MM.RRRR).');
+  if(!row.typeRaw) row.errors.push('Brak typu drobiu.');
+  else if(db.types.indexOf(row.type) === -1){ row.unknown = true; row.errors.push('Nieznany typ: ' + row.typeRaw + '.'); }
+  if(row.qty === null) row.errors.push('Ilość musi być liczbą całkowitą większą od 0.');
+  if(row.priceBad) row.errors.push('Cena musi być liczbą (0 lub więcej).');
+}
+function parseImportRows(text){
+  var table = parseCSVText(text);
+  if(!table.length) return {rows: [], skipped: 0, error: 'Plik jest pusty.', format: ''};
+  var head = table[0].map(csvKey);
+  var hasHeader = head.some(function(h){ return h === 'data' || h.indexOf('data ') === 0; }) && head.some(function(h){ return h === 'typ' || h.indexOf('typ ') === 0; });
+  var cols = {data:0, type:1, qty:2, price:3, supplier:4, note:5, kind:-1};
+  var dataStart = 0, isHistory = false;
+  if(hasHeader){
+    dataStart = 1;
+    isHistory = head.some(function(h){ return h.indexOf('rodzaj') !== -1; });
+    cols.data = headerIndex(table[0], ['data']);
+    cols.type = headerIndex(table[0], ['typ']);
+    cols.qty = headerIndex(table[0], ['ilosc', 'qty', 'liczba']);
+    cols.price = headerIndex(table[0], ['cena']);
+    cols.supplier = headerIndex(table[0], ['dostawca', 'supplier']);
+    cols.note = headerIndex(table[0], ['uwagi', 'notatki', 'note']);
+    cols.kind = headerIndex(table[0], ['rodzaj', 'kind']);
+    if(cols.data < 0 || cols.type < 0 || cols.qty < 0){
+      return {rows: [], skipped: 0, error: 'Nie rozpoznano kolumn. Potrzebne kolumny: data; typ; ilość; cena; dostawca; uwagi (albo eksport historii z aplikacji).', format: ''};
+    }
+  }
+  var rows = [], skipped = 0;
+  for(var r = dataStart; r < table.length; r++){
+    var cells = table[r];
+    var cell = function(idx){ return (idx >= 0 && idx < cells.length) ? String(cells[idx] || '').trim() : ''; };
+    if(isHistory && cols.kind >= 0){
+      var kind = normTxt(cell(cols.kind));
+      if(kind !== 'dostawa'){ skipped++; continue; }
+    }
+    var date = parseDateCell(cell(cols.data));
+    var typeRaw = cell(cols.type);
+    var qty = parseQtyCell(cell(cols.qty));
+    var priceRaw = cell(cols.price);
+    var price = null, priceBad = false;
+    if(priceRaw !== ''){
+      var pn = parseNumCell(priceRaw);
+      if(pn === null || !isFinite(pn) || pn < 0) priceBad = true; else price = pn;
+    }
+    var sup = cell(cols.supplier);
+    var note = cell(cols.note);
+    if(isHistory){
+      var sn = splitSupplierNote(note);
+      if(!sup) sup = sn.supplier;
+      note = sn.note;
+    }
+    var row = {line: r + 1, date: date, typeRaw: typeRaw, type: resolveTypeName(typeRaw) || typeRaw, qty: qty, price: price, priceBad: priceBad, supplier: sup.slice(0, 80), note: note.slice(0, 140), errors: [], unknown: false};
+    validateImportRow(row);
+    rows.push(row);
+  }
+  return {rows: rows, skipped: skipped, error: '', format: isHistory ? 'history' : 'simple'};
+}
+function addImportTypes(){
+  if(!importState) return;
+  var added = [];
+  importState.rows.forEach(function(r){
+    if(!r.unknown) return;
+    var nm = String(r.typeRaw || '').trim().slice(0, 40);
+    if(!nm) return;
+    var exists = db.types.some(function(t){ return normTxt(t) === normTxt(nm); });
+    if(!exists && added.indexOf(nm) === -1){ db.types.push(nm); added.push(nm); }
+  });
+  if(!added.length){ toast('Te typy już są na liście.'); return; }
+  importState.rows.forEach(function(r){
+    r.type = resolveTypeName(r.typeRaw) || r.typeRaw;
+    validateImportRow(r);
+  });
+  save();
+  rebuildTypeSelects();
+  renderAll();
+  renderImportPanel();
+  toast('Dodano typy: ' + added.join(', '));
+}
+function confirmImport(){
+  if(!importState) return;
+  var mergeEl = $('#importMerge');
+  var merge = mergeEl ? mergeEl.checked : true;
+  var valid = importState.rows.filter(function(r){ return !r.errors.length; });
+  if(!valid.length){ toast('Nie ma poprawnych wierszy do zapisania.', true); return; }
+  var groups = [], byKey = {};
+  valid.forEach(function(r){
+    var key = merge ? (r.date + '|' + normTxt(r.supplier)) : ('__' + r.line);
+    var g = byKey[key];
+    if(!g){
+      g = {date: r.date, supplier: r.supplier, notes: [], items: []};
+      byKey[key] = g;
+      groups.push(g);
+    }
+    g.items.push({type: r.type, qty: r.qty, price: r.price});
+    if(r.note && g.notes.indexOf(r.note) === -1) g.notes.push(r.note);
+  });
+  var base = Date.now();
+  var totalItems = 0, totalQty = 0;
+  groups.forEach(function(g, i){
+    db.deliveries.push({id: uid(), date: g.date, supplier: g.supplier, note: g.notes.join(' | ').slice(0, 140), items: g.items, createdAt: base + i});
+    totalItems += g.items.length;
+    totalQty += itemsQty(g.items);
+  });
+  save();
+  hideImportPanel();
+  rebuildTypeSelects();
+  renderAll();
+  toast('Zaimportowano ' + plCount(groups.length, 'dostawę', 'dostawy', 'dostaw') + ': ' + fmtInt(totalQty) + ' szt. (' + plCount(totalItems, 'pozycja', 'pozycje', 'pozycji') + ').');
+}
+function renderImportPanel(){
+  var panel = $('#importPanel');
+  if(!panel) return;
+  if(!importState){ panel.hidden = true; panel.innerHTML = ''; return; }
+  panel.hidden = false;
+  var rows = importState.rows;
+  var valid = rows.filter(function(r){ return !r.errors.length; }).length;
+  var bad = rows.length - valid;
+  var unknownNames = [];
+  rows.forEach(function(r){ if(r.unknown && unknownNames.indexOf(r.type) === -1) unknownNames.push(r.type); });
+  var html = '<h3>Import dostaw z pliku</h3>' +
+    '<p class="sub">Plik: ' + esc(importState.fileName || '') + ' · ' + plCount(rows.length, 'wiersz', 'wiersze', 'wierszy') + ': ' + valid + ' gotowe' + (bad ? ', ' + bad + ' z błędami' : '') + (importState.skipped ? ' · pominięto inne wpisy: ' + importState.skipped : '') + '.</p>';
+  if(unknownNames.length){
+    html += '<p class="import-msg">Nieznany typ drobiu: <strong>' + esc(unknownNames.join(', ')) + '</strong>. Możesz dodać ' + (unknownNames.length > 1 ? 'je' : 'go') + ' do listy typów - wiersze z tym typem staną się poprawne.</p>' +
+      '<button type="button" class="btn btn--secondary btn--sm" id="importAddTypes">Dodaj typy do listy: ' + esc(unknownNames.join(', ')) + '</button>';
+  }
+  html += '<div class="import-table-wrap"><table class="itable"><thead><tr><th>#</th><th>Data</th><th>Typ</th><th>Ilość</th><th>Cena netto</th><th>Dostawca</th><th>Uwagi</th><th>Status</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    var badRow = r.errors.length > 0;
+    html += '<tr' + (badRow ? ' class="is-bad"' : '') + '>' +
+      '<td>' + r.line + '</td>' +
+      '<td>' + (r.date ? fmtDate(r.date) : '-') + '</td>' +
+      '<td>' + esc(r.type || r.typeRaw || '') + '</td>' +
+      '<td>' + (r.qty !== null ? fmtInt(r.qty) : '-') + '</td>' +
+      '<td>' + (r.price !== null ? (fmtNum(r.price) + ' zł') : '-') + '</td>' +
+      '<td>' + esc(r.supplier || '') + '</td>' +
+      '<td>' + esc(r.note || '') + '</td>' +
+      '<td' + (badRow ? ' class="i-bad"' : ' class="i-ok"') + '>' + (badRow ? esc(r.errors.join(' ')) : 'OK') + '</td>' +
+    '</tr>';
+  });
+  html += '</tbody></table></div>';
+  html += '<label class="import-merge"><input type="checkbox" id="importMerge" checked> Scal wiersze z tą samą datą i dostawcą w jedną dostawę</label>';
+  html += '<div class="import-actions">' +
+    '<button type="button" class="btn btn--primary btn--sm" id="importConfirm"' + (valid ? '' : ' disabled') + '>Zapisz dostawy (' + valid + ')</button>' +
+    '<button type="button" class="btn btn--outline btn--sm" id="importCancel">Anuluj</button>' +
+  '</div>';
+  panel.innerHTML = html;
+  var addBtn = $('#importAddTypes', panel);
+  if(addBtn) addBtn.addEventListener('click', addImportTypes);
+  var conf = $('#importConfirm', panel);
+  if(conf) conf.addEventListener('click', confirmImport);
+  var cancel = $('#importCancel', panel);
+  if(cancel) cancel.addEventListener('click', hideImportPanel);
+  try{ panel.scrollIntoView({block: 'start', behavior: 'smooth'}); }catch(e){}
+}
+function hideImportPanel(){
+  importState = null;
+  var panel = $('#importPanel');
+  if(panel){ panel.hidden = true; panel.innerHTML = ''; }
+  var fi = $('#importFile');
+  if(fi) fi.value = '';
+}
+function handleImportText(text, fileName){
+  var parsed = parseImportRows(text);
+  if(parsed.error){
+    importState = null;
+    var panel = $('#importPanel');
+    if(panel){
+      panel.hidden = false;
+      panel.innerHTML = '<h3>Import dostaw z pliku</h3><p class="sub">Plik: ' + esc(fileName || '') + '</p>' +
+        '<p class="form-err" style="display:block">' + esc(parsed.error) + '</p>' +
+        '<div class="import-actions"><button type="button" class="btn btn--outline btn--sm" id="importCancel">Zamknij</button></div>';
+      var c = $('#importCancel', panel);
+      if(c) c.addEventListener('click', hideImportPanel);
+      try{ panel.scrollIntoView({block: 'start', behavior: 'smooth'}); }catch(e){}
+    }
+    toast(parsed.error, true);
+    return;
+  }
+  if(!parsed.rows.length){
+    toast('W pliku nie znaleziono wierszy dostaw.', true);
+    hideImportPanel();
+    return;
+  }
+  importState = {rows: parsed.rows, skipped: parsed.skipped, fileName: fileName, format: parsed.format};
+  renderImportPanel();
+}
+
+/* ---------- kopia JSON (backup) ---------- */
+function exportBackupJSON(){
+  var copy = normalizeDb(db);
+  downloadText('DOMEL-kopia-' + todayISO() + '.json', JSON.stringify(copy, null, 2), 'application/json;charset=utf-8');
+  toast('Pobrano kopię danych (JSON).');
+}
+function importBackupFile(file){
+  if(!file) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    var data = null;
+    try{ data = JSON.parse(String(fr.result || '')); }catch(e){ data = null; }
+    if(!data || typeof data !== 'object' || !Array.isArray(data.deliveries)){
+      alertDialog('Nie udało się wczytać kopii', 'Plik nie wygląda na kopię danych DOMEL (brak listy dostaw).');
+      return;
+    }
+    var nd = normalizeDb(data);
+    confirmDialog({
+      title: 'Wczytać kopię danych?',
+      text: 'Wszystkie dane w aplikacji zostaną zastąpione danymi z pliku (dostawy: ' + nd.deliveries.length + ', sprzedaże: ' + nd.sales.length + ', upadki: ' + nd.losses.length + ', zamówienia: ' + nd.orders.length + ', wpisy kalendarza: ' + nd.events.length + '). Ta operacja zaktualizuje też chmurę.',
+      confirmLabel: 'Wczytaj kopię'
+    }).then(function(ok){
+      if(!ok) return;
+      db = nd;
+      save();
+      rebuildTypeSelects();
+      renderAll();
+      toast('Wczytano kopię danych.');
+    });
+  };
+  fr.onerror = function(){ toast('Nie udało się odczytać pliku.', true); };
+  fr.readAsText(file, 'utf-8');
+}
+function pickBackupFile(){
+  var inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = '.json,application/json';
+  inp.style.position = 'fixed';
+  inp.style.left = '-9999px';
+  document.body.appendChild(inp);
+  inp.addEventListener('change', function(){
+    var f = inp.files && inp.files[0];
+    if(f) importBackupFile(f);
+    setTimeout(function(){ if(inp.parentNode) inp.parentNode.removeChild(inp); }, 500);
+  });
+  inp.click();
+}
+
 /* ---------- stan początkowy ---------- */
 function openingFor(type){
-  return db.deliveries.filter(function(d){ return d.opening && d.type === type; }).reduce(function(s,d){ return s + d.qty; }, 0);
+  var sum = 0;
+  db.deliveries.forEach(function(d){
+    if(!d.opening) return;
+    itemsOf(d).forEach(function(it){ if(it.type === type) sum += it.qty; });
+  });
+  return sum;
 }
 function openingDate(){
   var o = db.deliveries.filter(function(d){ return d.opening; });
@@ -2331,21 +3246,27 @@ function saveStart(){
   var negatives = [];
   db.types.forEach(function(name){
     if(map[name] === undefined) return;
-    var other = db.deliveries.filter(function(d){ return d.type === name && !d.opening; }).reduce(function(s,d){ return s + d.qty; }, 0);
+    var other = 0;
+    db.deliveries.forEach(function(d){
+      if(d.opening) return;
+      itemsOf(d).forEach(function(it){ if(it.type === name) other += it.qty; });
+    });
     var st = stats.types.get(name) || {sold:0, loss:0, reserved:0};
     var need = st.sold + st.loss + st.reserved - other;
     if(map[name] < need) negatives.push(name + ' (min. ' + fmtInt(Math.max(0, need)) + ' szt.)');
   });
   if(negatives.length){ showStartErr('Stan początkowy nie może być mniejszy niż zapisane sprzedaże, upadki i rezerwacje. Za mało dla: ' + negatives.join(', ') + '.'); return; }
   db.deliveries = db.deliveries.filter(function(d){ return !d.opening; });
-  var seq = 0, total = 0;
+  var items = [], total = 0;
   vals.forEach(function(v){
     if(v.qty > 0){
-      seq++;
       total += v.qty;
-      db.deliveries.push({id:uid(), date:date, type:v.type, qty:v.qty, supplier:'Stan początkowy', note:'', opening:true, createdAt:seq});
+      items.push({type:v.type, qty:v.qty, price:null});
     }
   });
+  if(items.length){
+    db.deliveries.push({id:uid(), date:date, supplier:'Stan początkowy', note:'', items:items, opening:true, createdAt:1});
+  }
   save(); renderAll(); renderStart();
   toast(total > 0 ? 'Zapisano stan początkowy: ' + fmtInt(total) + ' szt.' : 'Usunięto stan początkowy.');
 }
@@ -2354,7 +3275,10 @@ function clearStart(){
   if(!count){ toast('Nie ma wpisanego stanu początkowego.'); return; }
   var stats = computeAll();
   var otherByType = {};
-  db.deliveries.forEach(function(d){ if(!d.opening) otherByType[d.type] = (otherByType[d.type] || 0) + d.qty; });
+  db.deliveries.forEach(function(d){
+    if(d.opening) return;
+    itemsOf(d).forEach(function(it){ otherByType[it.type] = (otherByType[it.type] || 0) + it.qty; });
+  });
   var negs = [];
   db.types.forEach(function(name){
     var st = stats.types.get(name);
@@ -2410,7 +3334,7 @@ function computeStats(){
     lt.qty += l.qty;
     lossByType.set(l.type, lt);
   });
-  var delQty = deliveries.reduce(function(a,d){ return a + d.qty; }, 0);
+  var delQty = deliveries.reduce(function(a,d){ return a + itemsQty(itemsOf(d)); }, 0);
   return {from:from, to:to, revenue:revenue, sold:sold, pricedQty:pricedQty, unpricedQty:unpricedQty,
     salesCount:sales.length, lossQty:lossQty, delQty:delQty, byType:byType, byChannel:byChannel, byDay:byDay, lossByType:lossByType,
     avgPrice: pricedQty ? revenue / pricedQty : 0};
@@ -2542,16 +3466,19 @@ function calItemsFor(iso){
   var out = [];
   db.orders.forEach(function(o){
     if(o.status === 'oczekuje' && o.pickupDate === iso){
+      var oits = itemsOf(o);
       out.push({kind:'order', id:o.id, time:'', title:'Odbiór: ' + (o.client || 'zamówienie'),
-        meta: fmtInt(o.qty) + ' szt. ' + o.type + (o.note ? ' - ' + o.note : ''),
+        meta: itemsShort(oits) + (o.note ? ' - ' + o.note : ''),
         short:'Odbiór: ' + (o.client || 'zamówienie')});
     }
   });
   db.deliveries.forEach(function(d){
     if(d.date === iso){
-      out.push({kind:'delivery', id:d.id, time:'', title:'Dostawa: ' + d.type,
-        meta: fmtInt(d.qty) + ' szt.' + (d.supplier ? ' - ' + d.supplier : ''),
-        short:'Dostawa: ' + d.type});
+      var dits = itemsOf(d);
+      var names = dits.map(function(it){ return it.type; }).join(', ');
+      out.push({kind:'delivery', id:d.id, time:'', title:'Dostawa: ' + names,
+        meta: fmtInt(itemsQty(dits)) + ' szt.' + (d.supplier ? ' - ' + d.supplier : ''),
+        short:'Dostawa: ' + names});
     }
   });
   db.events.forEach(function(ev){
@@ -2726,6 +3653,53 @@ function init(){
   $('#saleForm').addEventListener('submit', addSale);
   $('#lossForm').addEventListener('submit', addLoss);
   $('#orderForm').addEventListener('submit', addOrder);
+
+  // multi-item rows (delivery / order)
+  $('#addDeliveryItem').addEventListener('click', function(){
+    var row = addItemRow($('#deliveryItems'), null);
+    var sel = $('.ditem__type', row);
+    if(sel){ try{ sel.focus(); }catch(e){} }
+  });
+  $('#addOrderItem').addEventListener('click', function(){
+    var row = addItemRow($('#orderItems'), null);
+    updateOrderAvailHint();
+    var sel = $('.ditem__type', row);
+    if(sel){ try{ sel.focus(); }catch(e){} }
+  });
+
+  // invoice scan (AI)
+  $('#scanBtn').addEventListener('click', function(){
+    if(scanBusy) return;
+    if(!readAI().key){ openAIInfoDialog(); return; }
+    $('#scanFile').value = '';
+    $('#scanFile').click();
+  });
+  $('#scanFile').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    scanInvoice(f);
+    this.value = '';
+  });
+
+  // CSV import
+  $('#importBtn').addEventListener('click', function(){
+    $('#importFile').value = '';
+    $('#importFile').click();
+  });
+  $('#importFile').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    if(f.size > 2 * 1024 * 1024){
+      toast('Plik jest za duży (maks. 2 MB).', true);
+      this.value = '';
+      return;
+    }
+    var fr = new FileReader();
+    fr.onload = function(){ handleImportText(String(fr.result || ''), f.name); };
+    fr.onerror = function(){ toast('Nie udało się odczytać pliku.', true); };
+    fr.readAsText(f, 'utf-8');
+    this.value = '';
+  });
 
   // type selects
   $$('select[data-typesel]').forEach(function(sel){
