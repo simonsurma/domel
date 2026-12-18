@@ -516,6 +516,9 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
 .tile__avail[hidden],.avail-note[hidden]{display:none}
 .tile__avail i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--green-600)}
 .tile__avail b{font-family:var(--f-head);font-size:1.08rem;font-weight:700;color:var(--green-900);letter-spacing:-.01em;white-space:nowrap}
+.tile__avail--off{border-color:rgba(146,17,27,.35);background:#FBEFEA}
+.tile__avail--off i{background:var(--red)}
+.tile__avail--off span{color:var(--red);font-weight:600}
 .avail-note{display:block;margin-top:.45rem;font-size:.8rem;color:var(--ink-55)}
 .tile--wide .tile__cta{display:flex;flex-direction:column;gap:.5rem;min-width:220px}
 .tile--wide .tile__avail{margin:0}
@@ -524,6 +527,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
 .ntype{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
 .ntype__n{flex:0 0 auto;font-size:.74rem;font-weight:600;color:var(--green-700);white-space:nowrap}
 .ntype__n[hidden]{display:none}
+.ntype__n--off{color:var(--red)}
 @media (max-width:1080px){.ntype__n{font-size:.82rem}}
 @media (prefers-reduced-motion:reduce){.rev,.card,.btn,.gal__item img,.ck__card{transition:none!important}}
 </style>
@@ -1756,18 +1760,26 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
     var shown = 0;
     $$(".tile__avail").forEach(function(el){
       var r = bySpecies[el.getAttribute("data-avail")];
-      var avail = r ? Math.round(Number(r.available) || 0) : 0;
-      if(!(avail > 0)){ el.hidden = true; el.innerHTML = ""; return; }
-      el.innerHTML = '<i aria-hidden="true"></i><span>Dostępne teraz: <b>' + fmtQty(avail) + '</b> szt.</span>';
+      if(!r){ el.className = "tile__avail"; el.hidden = true; el.innerHTML = ""; return; }
+      var avail = Math.round(Number(r.available) || 0);
+      if(avail > 0){
+        el.className = "tile__avail";
+        el.innerHTML = '<i aria-hidden="true"></i><span>Dostępne teraz: <b>' + fmtQty(avail) + '</b> szt.</span>';
+      } else {
+        el.className = "tile__avail tile__avail--off";
+        el.innerHTML = '<i aria-hidden="true"></i><span>Aktualnie niedostępne</span>';
+      }
       el.hidden = false;
       shown++;
     });
     $$(".ntype").forEach(function(a){
       var n = $(".ntype__n", a); if(!n) return;
       var r = bySpecies[a.getAttribute("data-avail")];
-      var avail = r ? Math.round(Number(r.available) || 0) : 0;
-      if(avail > 0){ n.textContent = fmtQty(avail) + " szt."; n.hidden = false; }
-      else { n.textContent = ""; n.hidden = true; }
+      if(!r){ n.className = "ntype__n"; n.textContent = ""; n.hidden = true; return; }
+      var avail = Math.round(Number(r.available) || 0);
+      if(avail > 0){ n.className = "ntype__n"; n.textContent = fmtQty(avail) + " szt."; }
+      else { n.className = "ntype__n ntype__n--off"; n.textContent = "niedostępne"; }
+      n.hidden = false;
     });
     var note = $("#avail-note");
     if(note && shown && rows[0] && rows[0].updated_at){
