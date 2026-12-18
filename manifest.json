@@ -1,0 +1,25 @@
+{
+  "name": "DOMEL - stany i sprzedaż drobiu",
+  "short_name": "DOMEL stany",
+  "description": "Stany drobiu, dostawy, sprzedaż, upadki i zamówienia - aplikacja DOMEL.",
+  "lang": "pl",
+  "start_url": "./stany.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FCFAF4",
+  "theme_color": "#16351F",
+  "icons": [
+    {
+      "src": "favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
