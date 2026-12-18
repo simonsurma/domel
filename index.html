@@ -511,6 +511,20 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
 .sw input:checked+span::after{transform:translateX(22px)}
 .sw input:disabled+span{opacity:.55}
 .sw input:focus-visible+span{box-shadow:0 0 0 3px rgba(47,107,69,.35)}
+/* dostępność z panelu stanów (Supabase) */
+.tile__avail{display:flex;align-items:center;gap:.45rem;margin:0 0 .5rem;padding:.4rem .55rem;border:1px solid rgba(47,107,69,.35);background:var(--green-50);border-radius:var(--radius);font-size:.78rem;line-height:1.25;color:var(--ink-70)}
+.tile__avail[hidden],.avail-note[hidden]{display:none}
+.tile__avail i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--green-600)}
+.tile__avail b{font-family:var(--f-head);font-size:1.08rem;font-weight:700;color:var(--green-900);letter-spacing:-.01em;white-space:nowrap}
+.avail-note{display:block;margin-top:.45rem;font-size:.8rem;color:var(--ink-55)}
+.tile--wide .tile__cta{display:flex;flex-direction:column;gap:.5rem;min-width:220px}
+.tile--wide .tile__avail{margin:0}
+@media (max-width:600px){.tile--wide .tile__cta{min-width:0}}
+/* dostępność w menu Oferty */
+.ntype{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.ntype__n{flex:0 0 auto;font-size:.74rem;font-weight:600;color:var(--green-700);white-space:nowrap}
+.ntype__n[hidden]{display:none}
+@media (max-width:1080px){.ntype__n{font-size:.82rem}}
 @media (prefers-reduced-motion:reduce){.rev,.card,.btn,.gal__item img,.ck__card{transition:none!important}}
 </style>
 <script type="application/ld+json">
@@ -541,43 +555,43 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <div class="nsub__grp">
                 <p class="nsub__h">Kury<i>4</i></p>
                 <ul>
-                  <li><a class="ntype" href="#typ-kury-nioski" data-type="kury-nioski">Kury nioski</a></li>
-                  <li><a class="ntype" href="#typ-goloszyjka" data-type="goloszyjka">Gołoszyjka (siedmiogródka)</a></li>
-                  <li><a class="ntype" href="#typ-brojler-zagrodowy" data-type="brojler-zagrodowy">Brojler zagrodowy</a></li>
-                  <li><a class="ntype" href="#typ-ross-308" data-type="ross-308">Brojlery Ross 308</a></li>
+                  <li><a class="ntype" href="#typ-kury-nioski" data-type="kury-nioski" data-avail="Kury nioski">Kury nioski<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-goloszyjka" data-type="goloszyjka" data-avail="Gołoszyjka (siedmiogródka)">Gołoszyjka (siedmiogródka)<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-brojler-zagrodowy" data-type="brojler-zagrodowy" data-avail="Brojler zagrodowy">Brojler zagrodowy<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-ross-308" data-type="ross-308" data-avail="Brojlery Ross 308">Brojlery Ross 308<span class="ntype__n" hidden></span></a></li>
                 </ul>
               </div>
               <div class="nsub__grp">
                 <p class="nsub__h">Gęsi<i>2</i></p>
                 <ul>
-                  <li><a class="ntype" href="#typ-ges-koludzka" data-type="ges-koludzka">Gęś biała kołudzka</a></li>
-                  <li><a class="ntype" href="#typ-ges-landes" data-type="ges-landes">Gęś landes (szara)</a></li>
+                  <li><a class="ntype" href="#typ-ges-koludzka" data-type="ges-koludzka" data-avail="Gęś biała kołudzka">Gęś biała kołudzka<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-ges-landes" data-type="ges-landes" data-avail="Gęś landes (szara)">Gęś landes (szara)<span class="ntype__n" hidden></span></a></li>
                 </ul>
               </div>
               <div class="nsub__grp">
                 <p class="nsub__h">Indyki<i>2</i></p>
                 <ul>
-                  <li><a class="ntype" href="#typ-indyk-bialy" data-type="indyk-bialy">Indyk biały</a></li>
-                  <li><a class="ntype" href="#typ-indyk-bbb" data-type="indyk-bbb">Indyk brązowy szerokopierśny (BBB)</a></li>
+                  <li><a class="ntype" href="#typ-indyk-bialy" data-type="indyk-bialy" data-avail="Indyk biały">Indyk biały<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-indyk-bbb" data-type="indyk-bbb" data-avail="Indyk brązowy szerokopierśny (BBB)">Indyk brązowy szerokopierśny (BBB)<span class="ntype__n" hidden></span></a></li>
                 </ul>
               </div>
               <div class="nsub__grp">
                 <p class="nsub__h">Kaczki<i>8</i></p>
                 <ul>
-                  <li><a class="ntype" href="#typ-pekin" data-type="pekin">Kaczka Pekin Maximus</a></li>
-                  <li><a class="ntype" href="#typ-mularda" data-type="mularda">Mularda (kaczogęś)</a></li>
-                  <li><a class="ntype" href="#typ-mulard-albinos" data-type="mulard-albinos">Mulard albinos</a></li>
-                  <li><a class="ntype" href="#typ-staropolska" data-type="staropolska">Kaczka staropolska</a></li>
-                  <li><a class="ntype" href="#typ-dworka" data-type="dworka">Kaczka dworka</a></li>
-                  <li><a class="ntype" href="#typ-biegus" data-type="biegus">Biegus indyjski</a></li>
-                  <li><a class="ntype" href="#typ-pizmowka" data-type="pizmowka">Piżmówka (kaczka piżmowa)</a></li>
-                  <li><a class="ntype" href="#typ-ruanska" data-type="ruanska">Kaczka ruańska (Rouen)</a></li>
+                  <li><a class="ntype" href="#typ-pekin" data-type="pekin" data-avail="Kaczka Pekin Maximus">Kaczka Pekin Maximus<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-mularda" data-type="mularda" data-avail="Mularda (kaczogęś)">Mularda (kaczogęś)<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-mulard-albinos" data-type="mulard-albinos" data-avail="Mulard albinos">Mulard albinos<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-staropolska" data-type="staropolska" data-avail="Kaczka staropolska">Kaczka staropolska<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-dworka" data-type="dworka" data-avail="Kaczka dworka">Kaczka dworka<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-biegus" data-type="biegus" data-avail="Biegus indyjski">Biegus indyjski<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-pizmowka" data-type="pizmowka" data-avail="Piżmówka (kaczka piżmowa)">Piżmówka (kaczka piżmowa)<span class="ntype__n" hidden></span></a></li>
+                  <li><a class="ntype" href="#typ-ruanska" data-type="ruanska" data-avail="Kaczka ruańska (Rouen)">Kaczka ruańska (Rouen)<span class="ntype__n" hidden></span></a></li>
                 </ul>
               </div>
               <div class="nsub__grp">
                 <p class="nsub__h">Perlice<i>1</i></p>
                 <ul>
-                  <li><a class="ntype" href="#typ-perliczki-brojlery" data-type="perliczki-brojlery">Perliczki brojlery</a></li>
+                  <li><a class="ntype" href="#typ-perliczki-brojlery" data-type="perliczki-brojlery" data-avail="Perliczki brojlery">Perliczki brojlery<span class="ntype__n" hidden></span></a></li>
                 </ul>
               </div>
             </div>
@@ -676,7 +690,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
         <p class="eyebrow"><i>01</i> Oferta</p>
         <h2 class="sec__title">Siedem gatunków drobiu - i 17 typów do wyboru</h2>
       </div>
-      <p class="sec__lead">Od pisklęcia po ptaki do odchowu - kury, gęsi, indyki, kaczki i perlice. Poniżej typy i linie, które odchowujemy; partie przygotowujemy pod zamówienie, a dostępność potwierdzamy telefonicznie.</p>
+      <p class="sec__lead">Od pisklęcia po ptaki do odchowu - kury, gęsi, indyki, kaczki i perlice. Poniżej typy i linie, które odchowujemy; partie przygotowujemy pod zamówienie, a dostępność potwierdzamy telefonicznie.<span class="avail-note" id="avail-note" hidden></span></p>
     </div>
     <div class="types">
       <div class="tgroup">
@@ -688,7 +702,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Kury nioski</h4>
               <p class="tile__d">Odchów do nieśności - kury startują z jajkami między 18. a 24. tygodniem życia.</p>
               <ul class="tile__spec"><li>start 18-24 tyg.</li><li>kury białe i brązowe</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Kury nioski">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Kury nioski" hidden></p><button class="btn btn--yellow" type="button" data-species="Kury nioski">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-goloszyjka">
@@ -697,7 +711,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Gołoszyjka (siedmiogródka)</h4>
               <p class="tile__d">Wytrzymała kura ogólnoużytkowa z nieopierzoną szyją. Większe linie dochodzą do 3-4 kg, standard to 2,5-3 kg.</p>
               <ul class="tile__spec"><li>większe linie 3-4 kg</li><li>standard 2,5-3 kg</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Gołoszyjka (siedmiogródka)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Gołoszyjka (siedmiogródka)" hidden></p><button class="btn btn--yellow" type="button" data-species="Gołoszyjka (siedmiogródka)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-brojler-zagrodowy">
@@ -706,7 +720,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Brojler zagrodowy</h4>
               <p class="tile__d">Wolniejszy wzrost niż w chowie przemysłowym, minimum 56 dni i dostęp do wybiegu. Mięso zwarte, tradycyjne - dobre na rosół.</p>
               <ul class="tile__spec"><li>min. 56 dni chowu</li><li>dostęp do wybiegu</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Brojler zagrodowy">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Brojler zagrodowy" hidden></p><button class="btn btn--yellow" type="button" data-species="Brojler zagrodowy">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-ross-308">
@@ -715,7 +729,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Brojlery Ross 308</h4>
               <p class="tile__d">Najpopularniejsza linia mięsna: szybki wzrost i dobre wykorzystanie paszy.</p>
               <ul class="tile__spec"><li>szybki wzrost</li><li>linia mięsna</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Brojlery Ross 308">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Brojlery Ross 308" hidden></p><button class="btn btn--yellow" type="button" data-species="Brojlery Ross 308">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
         </div>
@@ -730,7 +744,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Gęś biała kołudzka</h4>
               <p class="tile__d">Polska rasa, z której pochodzi ponad 90% krajowego pogłowia. Wyhodowana od 1962 roku w Kołudzie Wielkiej, rasa rodzima od 2012.</p>
               <ul class="tile__spec"><li>ponad 90% pogłowia w Polsce</li><li>w Kołudzie od 1962</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Gęś biała kołudzka">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Gęś biała kołudzka" hidden></p><button class="btn btn--yellow" type="button" data-species="Gęś biała kołudzka">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-ges-landes">
@@ -739,7 +753,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Gęś landes (szara)</h4>
               <p class="tile__d">Duża, wytrzymała gęś z Francji - sprawdza się w chowie przydomowym i ozdobnym.</p>
               <ul class="tile__spec"><li>rasa francuska</li><li>chów przydomowy</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Gęś landes (szara)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Gęś landes (szara)" hidden></p><button class="btn btn--yellow" type="button" data-species="Gęś landes (szara)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
         </div>
@@ -753,7 +767,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Indyk biały</h4>
               <p class="tile__d">Szybki wzrost, duży udział piersi i jasna skóra - klasyczny indyk na mięso.</p>
               <ul class="tile__spec"><li>szybki wzrost</li><li>jasna skóra</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Indyk biały">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Indyk biały" hidden></p><button class="btn btn--yellow" type="button" data-species="Indyk biały">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-indyk-bbb">
@@ -762,7 +776,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Indyk brązowy szerokopierśny (BBB)</h4>
               <p class="tile__d">Rozbudowana pierś i uda, ciemne upierzenie z połyskiem.</p>
               <ul class="tile__spec"><li>rozbudowana pierś i uda</li><li>ciemne upierzenie</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Indyk brązowy szerokopierśny (BBB)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Indyk brązowy szerokopierśny (BBB)" hidden></p><button class="btn btn--yellow" type="button" data-species="Indyk brązowy szerokopierśny (BBB)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
         </div>
@@ -777,7 +791,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Kaczka Pekin Maximus</h4>
               <p class="tile__d">Ciężki typ użytkowy pekina: szybki przyrost, mięso, puch i tłuszcz.</p>
               <ul class="tile__spec"><li>szybki przyrost</li><li>mięso, puch i tłuszcz</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Kaczka Pekin Maximus">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Kaczka Pekin Maximus" hidden></p><button class="btn btn--yellow" type="button" data-species="Kaczka Pekin Maximus">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-mularda">
@@ -786,7 +800,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Mularda (kaczogęś)</h4>
               <p class="tile__d">Bezpłodny mieszaniec kaczora piżmowego i kaczki pekin - na mięso i stłuszczoną wątrobę.</p>
               <ul class="tile__spec"><li>mieszaniec piżmówki i pekina</li><li>na stłuszczoną wątrobę</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Mularda (kaczogęś)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Mularda (kaczogęś)" hidden></p><button class="btn btn--yellow" type="button" data-species="Mularda (kaczogęś)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-mulard-albinos">
@@ -795,7 +809,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Mulard albinos</h4>
               <p class="tile__d">Mulard o całkowicie białym upierzeniu, bez ciemnej kropki na głowie. Na mięso i wątrobę.</p>
               <ul class="tile__spec"><li>całkowicie białe upierzenie</li><li>na mięso i wątrobę</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Mulard albinos">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Mulard albinos" hidden></p><button class="btn btn--yellow" type="button" data-species="Mulard albinos">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-staropolska">
@@ -804,7 +818,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Kaczka staropolska</h4>
               <p class="tile__d">Rodzima odmiana, odporna i samodzielna na wybiegu. Mięso o wyrazistym smaku.</p>
               <ul class="tile__spec"><li>chów na wybiegu</li><li>wyraziste mięso</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Kaczka staropolska">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Kaczka staropolska" hidden></p><button class="btn btn--yellow" type="button" data-species="Kaczka staropolska">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-dworka">
@@ -813,7 +827,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Kaczka dworka</h4>
               <p class="tile__d">Polska rasa z Dworzysk o czarno-białym upierzeniu - użytkowa i ozdobna zarazem.</p>
               <ul class="tile__spec"><li>rasa z Dworzysk</li><li>użytkowa i ozdobna</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Kaczka dworka">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Kaczka dworka" hidden></p><button class="btn btn--yellow" type="button" data-species="Kaczka dworka">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-biegus">
@@ -822,7 +836,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Biegus indyjski</h4>
               <p class="tile__d">Ruchliwa rasa ozdobno-nieśna - zjada ślimaki i owady w ogrodzie.</p>
               <ul class="tile__spec"><li>rasa ozdobno-nieśna</li><li>zjada ślimaki i owady</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Biegus indyjski">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Biegus indyjski" hidden></p><button class="btn btn--yellow" type="button" data-species="Biegus indyjski">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-pizmowka">
@@ -831,7 +845,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Piżmówka (kaczka piżmowa)</h4>
               <p class="tile__d">Duża kaczka z czerwonymi naroślami przy dziobie, syczy zamiast kwakać.</p>
               <ul class="tile__spec"><li>duża, mięsna</li><li>mięso i wątroba</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Piżmówka (kaczka piżmowa)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Piżmówka (kaczka piżmowa)" hidden></p><button class="btn btn--yellow" type="button" data-species="Piżmówka (kaczka piżmowa)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
           <article class="tile" id="typ-ruanska">
@@ -840,7 +854,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Kaczka ruańska (Rouen)</h4>
               <p class="tile__d">Duża, spokojna rasa z Normandii - dziś głównie ozdobna i wystawowa.</p>
               <ul class="tile__spec"><li>rasa z Normandii</li><li>ozdobna i wystawowa</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Kaczka ruańska (Rouen)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Kaczka ruańska (Rouen)" hidden></p><button class="btn btn--yellow" type="button" data-species="Kaczka ruańska (Rouen)">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
         </div>
@@ -854,7 +868,7 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
               <h4>Perliczki brojlery</h4>
               <p class="tile__d">Cięższa linia perlicy na mięso - 3,5-4 kg w 12-14 tygodni. Mięso ciemne i chude, w smaku blisko dziczyzny.</p>
               <ul class="tile__spec"><li>3,5-4 kg w 12-14 tyg.</li><li>ciemne, chude mięso</li></ul>
-              <div class="tile__cta"><button class="btn btn--yellow" type="button" data-species="Perliczki brojlery">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              <div class="tile__cta"><p class="tile__avail" data-avail="Perliczki brojlery" hidden></p><button class="btn btn--yellow" type="button" data-species="Perliczki brojlery">Zapytaj o dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
             </div>
           </article>
         </div>
@@ -1435,7 +1449,10 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
     endpoint: "",       /* TODO: wklej adres endpointu (np. Formspree) albo zostaw puste - wtedy działa mailto */
     mapEmbed: "https://www.google.com/maps?q=Spytkowice%20473%20A%2C%2034-745%20Spytkowice&output=embed&hl=pl&z=15",
     cookieKey: "domel_ck_v1",
-    cookieDays: 365
+    cookieDays: 365,
+    /* dostępność dla Oferty - widok publiczny Supabase (tylko typ i liczba sztuk) */
+    availUrl: "https://svqdgpirksbtvnrjjnao.supabase.co/rest/v1/domel_availability?select=type,available,updated_at",
+    availKey: "sb_publishable_OxOg_BNihHKlEpmSSd4V9g_d314rnHi"
   };
 
   var $ = function(s,c){return (c||document).querySelector(s)};
@@ -1708,6 +1725,88 @@ h2.sec__title{font-size:clamp(2rem,4.6vw,3.5rem);max-width:20ch}
         setTimeout(function(){ var f=$('#f-qty'); if(f) f.focus({preventScroll:true}); }, reduce?0:600);
       }
     });
+  });
+
+  /* ====== dostępność z panelu stanów (Supabase, widok domel_availability) ====== */
+  var AVAIL_MAP = {
+    "Kury nioski": "Kury nioski",
+    "Gołoszyjka": "Gołoszyjka (siedmiogródka)",
+    "Brojler zagrodowy": "Brojler zagrodowy",
+    "Ross 308": "Brojlery Ross 308",
+    "Gęś kołudzka": "Gęś biała kołudzka",
+    "Gęś landes": "Gęś landes (szara)",
+    "Indyk biały": "Indyk biały",
+    "Indyk BBB": "Indyk brązowy szerokopierśny (BBB)",
+    "Pekin Maximus": "Kaczka Pekin Maximus",
+    "Mularda": "Mularda (kaczogęś)",
+    "Mulard albinos": "Mulard albinos",
+    "Staropolska": "Kaczka staropolska",
+    "Dworka": "Kaczka dworka",
+    "Biegus": "Biegus indyjski",
+    "Piżmówka": "Piżmówka (kaczka piżmowa)",
+    "Ruańska": "Kaczka ruańska (Rouen)",
+    "Perliczki": "Perliczki brojlery"
+  };
+  var AVAIL_KEY = "domel_avail_v1";
+  function fmtQty(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); }
+  function applyAvail(rows){
+    if(!rows || !rows.length) return;
+    var bySpecies = {};
+    rows.forEach(function(r){ var sp = AVAIL_MAP[r.type]; if(sp) bySpecies[sp] = r; });
+    var shown = 0;
+    $$(".tile__avail").forEach(function(el){
+      var r = bySpecies[el.getAttribute("data-avail")];
+      var avail = r ? Math.round(Number(r.available) || 0) : 0;
+      if(!(avail > 0)){ el.hidden = true; el.innerHTML = ""; return; }
+      el.innerHTML = '<i aria-hidden="true"></i><span>Dostępne teraz: <b>' + fmtQty(avail) + '</b> szt.</span>';
+      el.hidden = false;
+      shown++;
+    });
+    $$(".ntype").forEach(function(a){
+      var n = $(".ntype__n", a); if(!n) return;
+      var r = bySpecies[a.getAttribute("data-avail")];
+      var avail = r ? Math.round(Number(r.available) || 0) : 0;
+      if(avail > 0){ n.textContent = fmtQty(avail) + " szt."; n.hidden = false; }
+      else { n.textContent = ""; n.hidden = true; }
+    });
+    var note = $("#avail-note");
+    if(note && shown && rows[0] && rows[0].updated_at){
+      var d = new Date(rows[0].updated_at);
+      if(!isNaN(d.getTime())){
+        note.textContent = "Dostępność pochodzi z bieżącego stanu hodowli - aktualizacja: " +
+          d.toLocaleDateString("pl-PL") + ", " + d.toLocaleTimeString("pl-PL", {hour:"2-digit", minute:"2-digit"}) + ".";
+        note.hidden = false;
+      }
+    }
+  }
+  function cachedAvail(){
+    try{ return JSON.parse(localStorage.getItem(AVAIL_KEY) || "null"); }catch(e){ return null; }
+  }
+  function loadAvail(){
+    if(!CFG.availUrl || !window.fetch) return;
+    var cached = cachedAvail();
+    if(cached && cached.rows && cached.rows.length) applyAvail(cached.rows);
+    if(cached && cached.rows && (Date.now() - cached.ts) < 60000) return;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    if(ctrl) setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 8000);
+    fetch(CFG.availUrl, {
+      headers: {"apikey": CFG.availKey, "Accept": "application/json"},
+      cache: "no-store",
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(rows){
+        if(!rows || !rows.length) return;
+        try{ localStorage.setItem(AVAIL_KEY, JSON.stringify({ts: Date.now(), rows: rows})); }catch(e){}
+        applyAvail(rows);
+      })
+      .catch(function(){});
+  }
+  loadAvail();
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState !== "visible") return;
+    var c = cachedAvail();
+    if(!c || (Date.now() - c.ts) > 300000) loadAvail();
   });
 
   /* ====== formularze ====== */
